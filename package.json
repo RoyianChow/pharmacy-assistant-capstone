@@ -6,12 +6,12 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "predev": "node scripts/prepare-classifier-runtime.mjs",
+    "predev": "node scripts/prepare-classifier-runtime.mjs && node scripts/prepare-classroom-assets.mjs",
     "dev": "next dev",
-    "predev:prescriptions": "node scripts/prepare-classifier-runtime.mjs",
+    "predev:prescriptions": "node scripts/prepare-classifier-runtime.mjs && node scripts/prepare-classroom-assets.mjs",
     "dev:prescriptions": "node scripts/start-prescription-demo.mjs",
     "ocr:serve": "node scripts/start-paddleocr.mjs",
-    "prebuild": "node scripts/prepare-classifier-runtime.mjs",
+    "prebuild": "node scripts/prepare-classifier-runtime.mjs && node scripts/prepare-classroom-assets.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -22,13 +22,18 @@
     "@neon/config": "^1.9.3",
     "@neon/env": "^1.6.4",
     "@neondatabase/auth": "^0.7.0-beta",
+    "@tesseract.js-data/eng": "1.0.0",
     "@vercel/functions": "^3.10.2",
     "@vercel/oidc-aws-credentials-provider": "^3.3.17",
+    "lucide-react": "1.52.0",
     "next": "16.4.6",
     "onnxruntime-web": "1.31.1",
     "pg": "^8.23.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "tesseract.js": "7.0.0",
+    "unpdf": "1.8.1",
+    "zod": "4.6.7"
   },
   "overrides": {
     "@vercel/oidc-aws-credentials-provider": {

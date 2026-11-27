@@ -87,6 +87,12 @@ The model runs in the browser and keeps the selected image on the device. The fi
 
 The model distinguishes visual edits in two supplied fictional samples. In a separate evaluation on 96 held-out synthetic images, it missed 17 of 48 alterations and flagged 1 of 48 originals. Authenticity of real prescriptions requires pharmacist verification. See [browser setup, model evidence and the optional server API](docs/prescription-classifier-aws.md).
 
+## PharmAssist classroom
+
+Sign in to the pharmacy dashboard with an approved staff account and choose **PharmAssist classroom**. This demo at `/pharmacy/classroom` supports an editable fictional intake, local OCR on PNG/JPEG files, extraction from text-based PDFs, and saved review decisions. The browser stores demo cases in IndexedDB. You can reopen and delete them in the same browser profile. The main pharmacy dashboard uses its existing database.
+
+For a presentation, choose **Try a sample image** in Prescription review, extract the text, correct the quantity, then prepare and save the review. Case records shows the corrected transcript and follow-up reason after a reload.
+
 ## Project map
 
 ```text
