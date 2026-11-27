@@ -1,4 +1,5 @@
 import "server-only";
+import type { ReviewRecord, ReviewListItem } from "../capstone/review-types";
 import { createHash, randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -35,6 +36,10 @@ export class PharmacyStore {
       PRAGMA busy_timeout = 5000;
       PRAGMA journal_mode = WAL;
       PRAGMA foreign_keys = ON;
+      CREATE TABLE IF NOT EXISTS capstone_worksheets (
+        id TEXT PRIMARY KEY, kind TEXT NOT NULL, version INTEGER NOT NULL,
+        updated TEXT NOT NULL, body TEXT NOT NULL
+      );
       CREATE TABLE IF NOT EXISTS pharmacy_cases (
         id TEXT PRIMARY KEY,
         reference TEXT NOT NULL UNIQUE,
@@ -66,6 +71,28 @@ export class PharmacyStore {
   }
 
   close() { this.db.close(); }
+
+  readWorksheet(id: string): ReviewRecord | null {
+    const row = this.db.prepare("SELECT body FROM capstone_worksheets WHERE id=?").get(id);
+    return row ? JSON.parse(String(row.body)) : null;
+  }
+
+  listWorksheets(): ReviewListItem[] {
+    return this.db.prepare("SELECT id,kind,version,updated FROM capstone_worksheets ORDER BY updated DESC,id").all() as ReviewListItem[];
+  }
+
+  saveWorksheet(record: ReviewRecord, previous: number) {
+    const now = new Date().toISOString();
+    const body = JSON.stringify(record);
+    const result = previous === 0
+      ? this.db.prepare("INSERT INTO capstone_worksheets(id,kind,version,updated,body) VALUES (?,?,?,?,?) ON CONFLICT DO NOTHING").run(record.id, record.kind, record.version, now, body)
+      : this.db.prepare("UPDATE capstone_worksheets SET version=?,updated=?,body=? WHERE id=? AND kind=? AND version=?").run(record.version, now, body, record.id, record.kind, previous);
+    return result.changes === 1;
+  }
+
+  deleteWorksheet(id: string, version: number) {
+    return this.db.prepare("DELETE FROM capstone_worksheets WHERE id=? AND version=?").run(id, version).changes === 1;
+  }
 
   submit(input: ValidSubmission): { receipt: SubmissionReceipt; created: boolean } {
     // Fingerprint accepted patient input, independent of future wording changes in the engine.

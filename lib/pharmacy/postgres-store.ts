@@ -1,4 +1,5 @@
 import "server-only";
+import type { ReviewRecord, ReviewListItem } from "../capstone/review-types";
 import { createHash, randomUUID } from "node:crypto";
 import { attachDatabasePool } from "@vercel/functions";
 import { Pool } from "pg";
@@ -54,6 +55,31 @@ export class PostgresPharmacyStore {
 
   async close(): Promise<void> { await this.pool.end(); }
 
+  async readWorksheet(id: string): Promise<ReviewRecord | null> {
+    await this.ensureSchema();
+    const row = (await this.pool.query("SELECT body FROM capstone_worksheets WHERE id=$1", [id])).rows[0];
+    return row ? JSON.parse(row.body) : null;
+  }
+
+  async listWorksheets(): Promise<ReviewListItem[]> {
+    await this.ensureSchema();
+    return (await this.pool.query("SELECT id,kind,version,updated FROM capstone_worksheets ORDER BY updated DESC,id")).rows;
+  }
+
+  async saveWorksheet(record: ReviewRecord, previous: number) {
+    await this.ensureSchema();
+    const values = [record.id, record.kind, record.version, new Date().toISOString(), JSON.stringify(record)];
+    const result = previous === 0
+      ? await this.pool.query("INSERT INTO capstone_worksheets(id,kind,version,updated,body) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING", values)
+      : await this.pool.query("UPDATE capstone_worksheets SET version=$3,updated=$4,body=$5 WHERE id=$1 AND kind=$2 AND version=$6", [...values, previous]);
+    return result.rowCount === 1;
+  }
+
+  async deleteWorksheet(id: string, version: number) {
+    await this.ensureSchema();
+    return (await this.pool.query("DELETE FROM capstone_worksheets WHERE id=$1 AND version=$2", [id, version])).rowCount === 1;
+  }
+
   private async transaction<T>(
     operation: (client: PoolClient) => Promise<T>,
     readOnly = false,
@@ -93,6 +119,10 @@ export class PostgresPharmacyStore {
       // Serialize DDL from simultaneous cold starts in this application's database.
       await client.query("SELECT pg_advisory_xact_lock(385, 1)");
       await client.query(`
+        CREATE TABLE IF NOT EXISTS capstone_worksheets (
+          id TEXT PRIMARY KEY, kind TEXT NOT NULL, version INTEGER NOT NULL,
+          updated TEXT NOT NULL, body TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS pharmacy_cases (
           id TEXT PRIMARY KEY,
           reference TEXT NOT NULL UNIQUE,

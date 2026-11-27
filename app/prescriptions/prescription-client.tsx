@@ -8,6 +8,7 @@ import { MAX_PRESCRIPTION_BYTES, PRESCRIPTION_TYPES, type PrescriptionAvailabili
 import { parseAvailability, parsePrescriptionResponse, requestError } from "./response";
 import { recordPrescriptionActivity } from "@/lib/prescription/activity";
 import ClassifierPanel from "./classifier-panel";
+import TypedPrescription from "./typed-prescription";
 
 const DEMO_IMAGES = {
   ontario: { path: "/demo/ontario-demo-prescription.png", name: "ontario-demo-prescription.png" },
@@ -116,9 +117,10 @@ export default function PrescriptionClient() {
 
   return <main className="rx-page">
     <header className="rx-topbar"><SiteBrand /><nav aria-label="Main navigation"><Link href="/">Overview</Link><Link href="/assessment">Patient assessment</Link><Link href="/pharmacy">Pharmacy dashboard</Link><Link href="/prescriptions" aria-current="page">Prescriptions</Link></nav><span className="rx-staff-badge">STAFF WORKSPACE</span></header>
-    <section className="rx-intro"><div><p className="rx-eyebrow">ONTARIO · PRESCRIPTION REVIEW</p><h1>A clearer view of every detail<span>.</span></h1><p>Extract text from a prescription image, compare the fields, and prepare for a pharmacist’s review.</p></div><div className="rx-engine"><ScanIcon size={25} /><div><strong>Powered by PaddleOCR</strong><span>Text extraction for review</span></div></div></section>
+    <section className="rx-intro"><div><h1>Prescription review<span>.</span></h1><p>Review a fictional typed prescription, or compare text extracted from a prescription image.</p></div></section>
     <aside className="rx-notice"><strong>DEMONSTRATION ONLY</strong><p>Use fictional documents only. OCR can misread text. A pharmacist must verify authenticity, legal requirements, and clinical appropriateness; this page cannot authorize dispensing.</p></aside>
-    <ol className="rx-steps" aria-label="Prescription review steps"><li className="is-active"><span>01</span> Choose a document</li><li className={result ? "is-active" : ""}><span>02</span> Extract the text</li><li className={result ? "is-active" : ""}><span>03</span> Compare every field</li></ol>
+    <TypedPrescription />
+    <ol className="rx-steps" aria-label="Image review steps"><li className="is-active"><span>01</span> Choose an image</li><li className={result ? "is-active" : ""}><span>02</span> Extract the text</li><li className={result ? "is-active" : ""}><span>03</span> Compare every field</li></ol>
     <div className="rx-workbench">
       <section className="rx-document" aria-labelledby="rx-document-title">
         <div className="rx-panel-heading"><div><p className="rx-eyebrow">THE ORIGINAL</p><h2 id="rx-document-title">Prescription image</h2></div><span className="rx-small-tag">PNG / JPEG</span></div>

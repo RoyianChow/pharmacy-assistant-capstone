@@ -1,0 +1,57 @@
+{
+  "version": "2026-11-27",
+  "sources": {
+    "prototype-scope": {
+      "title": "COMP 385 adult Ontario simulation entry, 6 fields, documented checks and evaluation targets",
+      "url": "../../docs/requirements.md"
+    },
+    "ontario-s4": {
+      "title": "Ontario Regulation 256/24, Schedule 4",
+      "url": "https://www.ontario.ca/laws/regulation/240256"
+    },
+    "ocp-s4": {
+      "title": "Ontario College of Pharmacists, Schedule 4 table (July 2026)",
+      "url": "https://ocpinfo.com/wp-content/uploads/2025/05/minor-ailments-drug-classes-and-specified-drugs.pdf"
+    },
+    "ocp-assessment": {
+      "title": "Ontario College of Pharmacists, pharmacist prescribing guideline",
+      "url": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/pharmacist-prescribing-initiating-adapting-and-renewing-prescriptions/"
+    },
+    "rhinitis": {
+      "title": "medSask, allergic rhinitis assessment algorithm",
+      "url": "https://medsask.usask.ca/sites/medsask/files/2023-02/allergic-rhinitis-algorithm-2020.pdf"
+    },
+    "cold-sores": {
+      "title": "medSask, herpes labialis assessment algorithm",
+      "url": "https://medsask.usask.ca/sites/medsask/files/2023-02/cold_sore_algorithm-2020.pdf"
+    },
+    "hc-reactine": {
+      "title": "Health Canada, Reactine 5 mg tablet DIN 02223546",
+      "url": "https://health-products.canada.ca/noc-ac/nocInfo?no=37087"
+    },
+    "hc-claritin": {
+      "title": "Health Canada, Claritin Allergy 10 mg tablet DIN 00782696",
+      "url": "https://health-products.canada.ca/dpd-bdpp/info?code=10533&lang=eng"
+    },
+    "claritin-label": {
+      "title": "Bayer Canada, Claritin Allergy 24-hour tablets adult label",
+      "url": "https://www.claritin.ca/products/claritin/24-hour-tablets"
+    },
+    "hc-abreva-licence": {
+      "title": "Health Canada, Abreva topical docosanol licence 80120191",
+      "url": "https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80120191"
+    },
+    "rhinitis-2023": {
+      "title": "medSask, Allergic Rhinitis algorithm April 2023",
+      "url": "https://medsask.usask.ca/sites/medsask/files/2023-04/AllergicRhinitis_algorithm.pdf"
+    },
+    "dispensing": {
+      "title": "Ontario College of Pharmacists, dispensing components guideline",
+      "url": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+    },
+    "hc-abreva": {
+      "title": "Health Canada, Abreva 10% cream DIN 02245677",
+      "url": "https://health-products.canada.ca/noc-ac/nocInfo?lang=eng&no=444"
+    }
+  }
+}

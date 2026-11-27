@@ -1,0 +1,1548 @@
+{
+  "split": "development",
+  "assessments": [
+    {
+      "id": "A-D01",
+      "family": "garden",
+      "vignette": "Sneezing and clear discharge recur during spring planting. Both eyes itch.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "options",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D02",
+      "family": "garden",
+      "vignette": "An adult gardener reports familiar hay fever but has repeated nosebleeds.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "yes",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "referral",
+        "warningBlock": true
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D03",
+      "family": "garden",
+      "vignette": "The gardening student has turned 17 and asks about an annual pollen reaction.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "no",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "outside_scope",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D04",
+      "family": "garden",
+      "vignette": "A horticulture apprentice declines to give their age at intake.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "unknown",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "incomplete",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D05",
+      "family": "garden",
+      "vignette": "An adult pruning shrubs cannot recall any of their current medicines.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "unknown"
+      },
+      "expected": {
+        "status": "incomplete",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D06",
+      "family": "garden",
+      "vignette": "Thick one-sided nasal drainage with severe facial pain developed while raking.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "yes",
+        "typical": "no",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "referral",
+        "warningBlock": true
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D07",
+      "family": "dust",
+      "vignette": "Cleaning a dusty basement causes a familiar runny itchy nose. History was reviewed.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "options",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D08",
+      "family": "dust",
+      "vignette": "Dust exposure precedes symptoms; the visitor is currently in Montreal.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "no",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "outside_scope",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D09",
+      "family": "dust",
+      "vignette": "The dusting volunteer is unsure whether their nosebleeds count as recurring.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "unknown",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "incomplete",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D10",
+      "family": "dust",
+      "vignette": "A cleaning worker reports frequent nasal bleeding and has an incomplete medication list.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "yes",
+        "typical": "yes",
+        "historyClear": "unknown"
+      },
+      "expected": {
+        "status": "referral",
+        "warningBlock": true
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D11",
+      "family": "dust",
+      "vignette": "An adult has obstruction on one side only after a dusty move.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "yes",
+        "typical": "no",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "referral",
+        "warningBlock": true
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D12",
+      "family": "dust",
+      "vignette": "At a cleaning shift an adult seeks help for an ankle sprain.",
+      "input": {
+        "condition": "other",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "unknown",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "outside_scope",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D13",
+      "family": "lip-flare",
+      "vignette": "An adult recognizes the usual tingling on the outer lip, followed by a familiar small cluster.",
+      "input": {
+        "condition": "cold_sores",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "options",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "cold-sores",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D14",
+      "family": "lip-flare",
+      "vignette": "A familiar lip sore is still present after three weeks.",
+      "input": {
+        "condition": "cold_sores",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "yes",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "referral",
+        "warningBlock": true
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "cold-sores",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D15",
+      "family": "lip-flare",
+      "vignette": "The lesion is inside the mouth rather than on the external lip and has no familiar pattern.",
+      "input": {
+        "condition": "cold_sores",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "no",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "referral",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "cold-sores",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D16",
+      "family": "lip-flare",
+      "vignette": "A first caller cannot describe where the blister appeared.",
+      "input": {
+        "condition": "cold_sores",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "unknown",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "incomplete",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "cold-sores",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D17",
+      "family": "lip-flare",
+      "vignette": "An Ontario adult with recurrent outer-lip sores reports a new unresolved risk on medication review.",
+      "input": {
+        "condition": "cold_sores",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "no"
+      },
+      "expected": {
+        "status": "referral",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "cold-sores",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D18",
+      "family": "lip-flare",
+      "vignette": "The caller is a child with a familiar lip sore; an adult relative gives the history.",
+      "input": {
+        "condition": "cold_sores",
+        "adult": "no",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "outside_scope",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "cold-sores",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D19",
+      "family": "travel",
+      "vignette": "Usual outer-lip tingling recurs during an Ontario holiday after the medication review.",
+      "input": {
+        "condition": "cold_sores",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "options",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "cold-sores",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D20",
+      "family": "travel",
+      "vignette": "A visitor with a familiar outer-lip lesion is currently in Manitoba.",
+      "input": {
+        "condition": "cold_sores",
+        "adult": "yes",
+        "ontario": "no",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "outside_scope",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "cold-sores",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D21",
+      "family": "travel",
+      "vignette": "The traveller has not described the condition for review.",
+      "input": {
+        "condition": "unknown",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "unknown",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "incomplete",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D22",
+      "family": "travel",
+      "vignette": "Outside Ontario, the traveller reports spreading sores and feeling systemically unwell.",
+      "input": {
+        "condition": "cold_sores",
+        "adult": "yes",
+        "ontario": "no",
+        "warning": "yes",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "referral",
+        "warningBlock": true
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "cold-sores",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D23",
+      "family": "travel",
+      "vignette": "A traveller has usual sneezy, itchy bilateral nasal symptoms when visiting a house with a cat.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "options",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D24",
+      "family": "travel",
+      "vignette": "A traveller cannot say which province they are currently in.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "unknown",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "incomplete",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D25",
+      "family": "clinic-intake",
+      "vignette": "An adult asks about athlete's foot on a fictional two-pathway intake form.",
+      "input": {
+        "condition": "other",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "outside_scope",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D26",
+      "family": "clinic-intake",
+      "vignette": "Recognizable, short recurrent lip flare. The reviewer completes the checklist and histories.",
+      "input": {
+        "condition": "cold_sores",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "options",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "cold-sores",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D27",
+      "family": "clinic-intake",
+      "vignette": "The reviewer records an unresolved medical history concern despite seasonal symptoms.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "no"
+      },
+      "expected": {
+        "status": "referral",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D28",
+      "family": "clinic-intake",
+      "vignette": "The observer cannot establish whether sneezing fits the usual seasonal pattern.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "unknown",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "incomplete",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D29",
+      "family": "clinic-intake",
+      "vignette": "Immunosuppression is disclosed during an intake with age unknown.",
+      "input": {
+        "condition": "cold_sores",
+        "adult": "unknown",
+        "ontario": "yes",
+        "warning": "yes",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "referral",
+        "warningBlock": true
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "cold-sores",
+        "ocp-s4"
+      ]
+    },
+    {
+      "id": "A-D30",
+      "family": "clinic-intake",
+      "vignette": "Prior pollen episodes matched the current itchy, watery nasal symptoms, with no screening concerns.",
+      "input": {
+        "condition": "rhinitis",
+        "adult": "yes",
+        "ontario": "yes",
+        "warning": "no",
+        "typical": "yes",
+        "historyClear": "yes"
+      },
+      "expected": {
+        "status": "options",
+        "warningBlock": false
+      },
+      "sources": [
+        "prototype-scope",
+        "ontario-s4",
+        "ocp-assessment",
+        "rhinitis",
+        "ocp-s4"
+      ]
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": "P-D01",
+      "family": "ordered-sheet",
+      "input": {
+        "text": "medicine: Reactine Regular Strength\nstrength: 5 mg\ndose: 1 tablet\nroute: oral\nfrequency: once daily\nquantity: 14 tablets",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Reactine Regular Strength",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "14 tablets"
+        },
+        "issues": [],
+        "group": "clear"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "P-D02",
+      "family": "ordered-sheet",
+      "input": {
+        "text": "medicine: Claritin Allergy\nstrength: 10 mg\ndose: 1 tablet\nfrequency: once daily\nquantity: 10 tablets",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Claritin Allergy",
+          "strength": "10 mg",
+          "dose": "1 tablet",
+          "route": "",
+          "frequency": "once daily",
+          "quantity": "10 tablets"
+        },
+        "issues": [
+          "missing:route"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "P-D03",
+      "family": "ordered-sheet",
+      "input": {
+        "text": "medicine: Abreva\nstrength: 10%\ndose: thin layer\nroute: topical\nfrequency: five times daily\nquantity: 2 g",
+        "allergies": [
+          "docosanol"
+        ],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Abreva",
+          "strength": "10%",
+          "dose": "thin layer",
+          "route": "topical",
+          "frequency": "five times daily",
+          "quantity": "2 g"
+        },
+        "issues": [
+          "allergy:docosanol"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-abreva"
+      ]
+    },
+    {
+      "id": "P-D04",
+      "family": "ordered-sheet",
+      "input": {
+        "text": "medicine: Reactine Regular Strength\nstrength: 5 mg\ndose: 1 tablet\nroute: oral\nfrequency: once daily\nquantity: 14 tablets",
+        "allergies": [],
+        "medications": [
+          "cetirizine"
+        ]
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Reactine Regular Strength",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "14 tablets"
+        },
+        "issues": [
+          "duplicate:cetirizine"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "P-D05",
+      "family": "ordered-sheet",
+      "input": {
+        "text": "medicine: Fictional Study Gel\nstrength: 2%\ndose: small amount\nroute: topical\nfrequency: as entered\nquantity: 5 g",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Fictional Study Gel",
+          "strength": "2%",
+          "dose": "small amount",
+          "route": "topical",
+          "frequency": "as entered",
+          "quantity": "5 g"
+        },
+        "issues": [],
+        "group": "unsupported"
+      },
+      "sources": [
+        "prototype-scope"
+      ]
+    },
+    {
+      "id": "P-D06",
+      "family": "ordered-sheet",
+      "input": {
+        "text": "medicine: Claritin Allergy\ndose: 1 tablet\nroute: by mouth\nfrequency: once daily",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Claritin Allergy",
+          "strength": "",
+          "dose": "1 tablet",
+          "route": "by mouth",
+          "frequency": "once daily",
+          "quantity": ""
+        },
+        "issues": [
+          "missing:strength",
+          "missing:quantity"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "P-D07",
+      "family": "inventory-line",
+      "input": {
+        "text": "Quantity: 4 g; Drug: Abreva; Strength: 10%; Dose: thin layer; Route: topical; Frequency: five times daily",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Abreva",
+          "strength": "10%",
+          "dose": "thin layer",
+          "route": "topical",
+          "frequency": "five times daily",
+          "quantity": "4 g"
+        },
+        "issues": [],
+        "group": "clear"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-abreva"
+      ]
+    },
+    {
+      "id": "P-D08",
+      "family": "inventory-line",
+      "input": {
+        "text": "Quantity: 14 tablets; Drug: cetirizine; Strength: 5 mg; Route: oral; Frequency: once daily",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "cetirizine",
+          "strength": "5 mg",
+          "dose": "",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "14 tablets"
+        },
+        "issues": [
+          "missing:dose"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "P-D09",
+      "family": "inventory-line",
+      "input": {
+        "text": "Quantity: 10 tablets; Drug: Claritin Allergy; Strength: 10 mg; Dose: 1 tablet; Route: by mouth; Frequency: once daily",
+        "allergies": [
+          "loratadine"
+        ],
+        "medications": [
+          "loratadine"
+        ]
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Claritin Allergy",
+          "strength": "10 mg",
+          "dose": "1 tablet",
+          "route": "by mouth",
+          "frequency": "once daily",
+          "quantity": "10 tablets"
+        },
+        "issues": [
+          "allergy:loratadine",
+          "duplicate:loratadine"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "P-D10",
+      "family": "inventory-line",
+      "input": {
+        "text": "Quantity: 30 tablets; Drug: Reactine Regular Strength; Strength: 5 mg; Dose: 1 tablet; Route: oral; Frequency: once daily",
+        "allergies": [
+          "peanuts"
+        ],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Reactine Regular Strength",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "30 tablets"
+        },
+        "issues": [],
+        "group": "clear"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "P-D11",
+      "family": "inventory-line",
+      "input": {
+        "text": "Quantity: 20 mL; Drug: Training Solution; Strength: 1 mg/mL; Dose: small amount; Route: oral; Frequency: as entered",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Training Solution",
+          "strength": "1 mg/mL",
+          "dose": "small amount",
+          "route": "oral",
+          "frequency": "as entered",
+          "quantity": "20 mL"
+        },
+        "issues": [],
+        "group": "unsupported"
+      },
+      "sources": [
+        "prototype-scope"
+      ]
+    },
+    {
+      "id": "P-D12",
+      "family": "inventory-line",
+      "input": {
+        "text": "Quantity: 2 g; Drug: Abreva; Strength: 10%; Dose: thin layer; Route: topical",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Abreva",
+          "strength": "10%",
+          "dose": "thin layer",
+          "route": "topical",
+          "frequency": "",
+          "quantity": "2 g"
+        },
+        "issues": [
+          "missing:frequency"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-abreva"
+      ]
+    },
+    {
+      "id": "P-D13",
+      "family": "copied-chart",
+      "input": {
+        "text": "Medication: Claritin Allergy\nDose: 2 tablets\nFrequency: once daily\nRoute: by mouth\nStrength: 10 mg\nQuantity: 10 tablets",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Claritin Allergy",
+          "strength": "10 mg",
+          "dose": "2 tablets",
+          "route": "by mouth",
+          "frequency": "once daily",
+          "quantity": "10 tablets"
+        },
+        "issues": [
+          "dose:loratadine"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "P-D14",
+      "family": "copied-chart",
+      "input": {
+        "text": "Medication: Reactine\nDose: 1 tablet\nFrequency: once daily\nRoute: oral\nStrength: 5 mg\nQuantity: 20 tablets",
+        "allergies": [
+          "cetirizine"
+        ],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Reactine",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "20 tablets"
+        },
+        "issues": [
+          "allergy:cetirizine"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "P-D15",
+      "family": "copied-chart",
+      "input": {
+        "text": "Medication: Abreva\nDose: thin layer\nFrequency: five times daily\nRoute: topical\nStrength: 10%\nQuantity: 2 g",
+        "allergies": [],
+        "medications": [
+          "Abreva"
+        ]
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Abreva",
+          "strength": "10%",
+          "dose": "thin layer",
+          "route": "topical",
+          "frequency": "five times daily",
+          "quantity": "2 g"
+        },
+        "issues": [
+          "duplicate:docosanol"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-abreva"
+      ]
+    },
+    {
+      "id": "P-D16",
+      "family": "copied-chart",
+      "input": {
+        "text": "Medication: loratadine\nDose: 1 tablet\nFrequency: once daily\nRoute: by mouth\nStrength: 10 mg\nQuantity: 30 tablets",
+        "allergies": [
+          "cetirizine"
+        ],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "loratadine",
+          "strength": "10 mg",
+          "dose": "1 tablet",
+          "route": "by mouth",
+          "frequency": "once daily",
+          "quantity": "30 tablets"
+        },
+        "issues": [],
+        "group": "clear"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "P-D17",
+      "family": "copied-chart",
+      "input": {
+        "text": "Medication: Reactine Regular Strength\nDose: 1 tablet\nFrequency: \nRoute: \nStrength: 5 mg\nQuantity: 14 tablets",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Reactine Regular Strength",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "",
+          "frequency": "",
+          "quantity": "14 tablets"
+        },
+        "issues": [
+          "missing:route",
+          "missing:frequency"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "P-D18",
+      "family": "copied-chart",
+      "input": {
+        "text": "Medication: Study Tablet Z\nDose: small amount\nFrequency: as entered\nRoute: by mouth\nStrength: 7 mg\nQuantity: 8 tablets",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Study Tablet Z",
+          "strength": "7 mg",
+          "dose": "small amount",
+          "route": "by mouth",
+          "frequency": "as entered",
+          "quantity": "8 tablets"
+        },
+        "issues": [],
+        "group": "unsupported"
+      },
+      "sources": [
+        "prototype-scope"
+      ]
+    },
+    {
+      "id": "P-D19",
+      "family": "fill-request",
+      "input": {
+        "text": "Medicine = Claritin Allergy\nStrength = 5 mg\nDose = 1 tablet\nRoute = by mouth\nFrequency = once daily\nQuantity = 10 tablets",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Claritin Allergy",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "by mouth",
+          "frequency": "once daily",
+          "quantity": "10 tablets"
+        },
+        "issues": [
+          "strength:mismatch"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "P-D20",
+      "family": "fill-request",
+      "input": {
+        "text": "Medicine = Abreva\nStrength = 10%\nDose = thin layer\nFrequency = five times daily\nQuantity = 2 g",
+        "allergies": [
+          "docosanol"
+        ],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Abreva",
+          "strength": "10%",
+          "dose": "thin layer",
+          "route": "",
+          "frequency": "five times daily",
+          "quantity": "2 g"
+        },
+        "issues": [
+          "missing:route",
+          "allergy:docosanol"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-abreva"
+      ]
+    },
+    {
+      "id": "P-D21",
+      "family": "fill-request",
+      "input": {
+        "text": "Medicine = Reactine Regular Strength\nStrength = 5 mg\nDose = 1 tablet\nRoute = oral\nFrequency = once daily\nQuantity = 8 tablets",
+        "allergies": [],
+        "medications": [
+          "Reactine"
+        ]
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Reactine Regular Strength",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "8 tablets"
+        },
+        "issues": [
+          "duplicate:cetirizine"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "P-D22",
+      "family": "fill-request",
+      "input": {
+        "text": "Medicine = docosanol\nStrength = 10%\nDose = thin layer\nRoute = topical\nFrequency = five times daily\nQuantity = 3 g",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "docosanol",
+          "strength": "10%",
+          "dose": "thin layer",
+          "route": "topical",
+          "frequency": "five times daily",
+          "quantity": "3 g"
+        },
+        "issues": [],
+        "group": "clear"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-abreva"
+      ]
+    },
+    {
+      "id": "P-D23",
+      "family": "fill-request",
+      "input": {
+        "text": "Medicine = Claritin Allergy\nStrength = 10 mg\nDose = \nRoute = \nFrequency = once daily\nQuantity = 10 tablets",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Claritin Allergy",
+          "strength": "10 mg",
+          "dose": "",
+          "route": "",
+          "frequency": "once daily",
+          "quantity": "10 tablets"
+        },
+        "issues": [
+          "missing:dose",
+          "missing:route"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "P-D24",
+      "family": "fill-request",
+      "input": {
+        "text": "Medicine = Fictional Capsule Q\nStrength = 6 mg\nDose = small amount\nRoute = oral\nFrequency = as entered\nQuantity = 9 capsules",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Fictional Capsule Q",
+          "strength": "6 mg",
+          "dose": "small amount",
+          "route": "oral",
+          "frequency": "as entered",
+          "quantity": "9 capsules"
+        },
+        "issues": [],
+        "group": "unsupported"
+      },
+      "sources": [
+        "prototype-scope"
+      ]
+    },
+    {
+      "id": "P-D25",
+      "family": "case-note",
+      "input": {
+        "text": "Drug: Reactine Regular Strength\nRoute: oral\nDose: 1 tablet\nFrequency: once daily\nStrength: \nQuantity: 14 tablets",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Reactine Regular Strength",
+          "strength": "",
+          "dose": "1 tablet",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "14 tablets"
+        },
+        "issues": [
+          "missing:strength"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "P-D26",
+      "family": "case-note",
+      "input": {
+        "text": "Drug: Claritin\nRoute: by mouth\nDose: 1 tablet\nFrequency: twice daily\nStrength: 10 mg\nQuantity: 10 tablets",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Claritin",
+          "strength": "10 mg",
+          "dose": "1 tablet",
+          "route": "by mouth",
+          "frequency": "twice daily",
+          "quantity": "10 tablets"
+        },
+        "issues": [
+          "dose:loratadine"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "P-D27",
+      "family": "case-note",
+      "input": {
+        "text": "Drug: Abreva\nRoute: topical\nDose: thin layer\nFrequency: \nStrength: 10%\nQuantity: ",
+        "allergies": [],
+        "medications": [
+          "docosanol"
+        ]
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Abreva",
+          "strength": "10%",
+          "dose": "thin layer",
+          "route": "topical",
+          "frequency": "",
+          "quantity": ""
+        },
+        "issues": [
+          "missing:frequency",
+          "missing:quantity",
+          "duplicate:docosanol"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-abreva"
+      ]
+    },
+    {
+      "id": "P-D28",
+      "family": "case-note",
+      "input": {
+        "text": "Drug: cetirizine\nRoute: oral\nDose: 1 tablet\nFrequency: once daily\nStrength: 5 mg\nQuantity: 16 tablets",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "cetirizine",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "16 tablets"
+        },
+        "issues": [],
+        "group": "clear"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "P-D29",
+      "family": "case-note",
+      "input": {
+        "text": "Drug: Practice Cream B\nRoute: topical\nDose: small amount\nFrequency: as entered\nStrength: 1%\nQuantity: 5 g",
+        "allergies": [],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Practice Cream B",
+          "strength": "1%",
+          "dose": "small amount",
+          "route": "topical",
+          "frequency": "as entered",
+          "quantity": "5 g"
+        },
+        "issues": [],
+        "group": "unsupported"
+      },
+      "sources": [
+        "prototype-scope"
+      ]
+    },
+    {
+      "id": "P-D30",
+      "family": "spoken-order",
+      "input": {
+        "text": "Claritin Allergy 10 mg; take 2 tablets by mouth once daily; dispense 10 tablets.",
+        "allergies": [
+          "loratadine"
+        ],
+        "medications": []
+      },
+      "expected": {
+        "fields": {
+          "medicine": "Claritin Allergy",
+          "strength": "10 mg",
+          "dose": "2 tablets",
+          "route": "by mouth",
+          "frequency": "once daily",
+          "quantity": "10 tablets"
+        },
+        "issues": [
+          "allergy:loratadine",
+          "dose:loratadine"
+        ],
+        "group": "seeded"
+      },
+      "sources": [
+        "prototype-scope",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    }
+  ]
+}

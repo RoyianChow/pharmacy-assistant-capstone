@@ -1,0 +1,79 @@
+.cap-review,
+.cap-queue {
+  margin: 1.25rem auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #cfded4;
+  border-radius: 12px;
+  background: #fff;
+  color: #233d32;
+  max-width: 1120px;
+  font:
+    0.95rem/1.55 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.cap-review h3,
+.cap-queue h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.65rem;
+}
+.cap-review p,
+.cap-queue p,
+.cap-review details {
+  margin: 0.7rem 0;
+}
+.cap-review fieldset {
+  padding: 1rem;
+  margin: 1rem 0;
+  border: 1px solid #cad8cb;
+}
+.cap-review label {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.6rem 0;
+}
+.cap-review input,
+.cap-review textarea,
+.cap-review select {
+  padding: 0.5rem;
+  border: 1px solid #829d8b;
+  border-radius: 0.3rem;
+  background: white;
+  color: #263d30;
+}
+.cap-review button,
+.cap-queue button {
+  cursor: pointer;
+  background: #224d38;
+  color: white;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.4rem;
+}
+.cap-review button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.cap-review pre {
+  white-space: pre-wrap;
+  background: #f1f5f2;
+  padding: 1rem;
+}
+.cap-review a,
+.cap-queue a {
+  text-decoration: underline;
+  color: #255d42;
+}
+.cap-review summary {
+  cursor: pointer;
+}
+.cap-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+.cap-review ul,
+.cap-queue ul {
+  padding-left: 1.4rem;
+  list-style: disc;
+}

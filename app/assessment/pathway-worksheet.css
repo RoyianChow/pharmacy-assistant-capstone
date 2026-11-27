@@ -1,0 +1,14 @@
+.pw-page { width: min(760px, calc(100% - 36px)); margin: 0 auto 64px; }
+.pw-page > header { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.pw-page > header > a:last-child { color: var(--teal); text-decoration: underline; }
+.pw-page > h1 { margin: 32px 0 0; font: 500 clamp(30px, 5vw, 46px)/1.15 Georgia, serif; }
+.pw-intro { margin: 12px 0 22px; color: var(--muted); }
+.pw-source, .pw-form { background: white; border: 1px solid var(--line); border-radius: 12px; margin: 18px 0; padding: clamp(16px, 3vw, 28px); }
+.pw-source summary { cursor: pointer; font-weight: 600; }
+.pw-source dl { display: grid; gap: 10px; margin: 16px 0 0; }
+.pw-source dt { font-weight: 600; }
+.pw-source dd { margin: 0; overflow-wrap: anywhere; }
+.pw-form { display: grid; gap: 18px; }
+.pw-form label { display: grid; gap: 5px; font-weight: 600; }
+.pw-form small { font-weight: normal; color: var(--muted); }
+.pw-form select { border: 1px solid #9fadab; border-radius: 6px; padding: 8px; width: min(100%, 330px); background: white; font: inherit; font-weight: 400; }
