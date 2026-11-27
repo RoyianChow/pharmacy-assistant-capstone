@@ -16,6 +16,35 @@ test("typed entry preserves a missing route from directions and conflicting labe
   assert.equal(verifyRx(fields, [], []).status, "incomplete");
 });
 
+test("a sentence-form cream order extracts only the six stated values, including a decimal supply", () => {
+  const fields = extractRx("Abreva 10% cream. Apply thin layer topically four times a day. Supply 4.75 g.");
+  assert.deepEqual(fields, {
+    medicine: "Abreva", strength: "10%", dose: "thin layer", route: "topically", frequency: "four times a day", quantity: "4.75 g",
+  });
+  const checked = verifyRx(fields, ["none reported"], ["none reported"]);
+  assert.equal(checked.status, "review");
+  assert.equal(checked.ruleVersion, "typed-rx-2026-11-27.2");
+  assert.ok(checked.unchecked.some(message => message.includes("Daily dose and frequency")));
+});
+
+test("free text preserves decimals and leaves an unstated route for the reviewer", () => {
+  const fields = extractRx("Samplebase 1.25% cream. Apply 0.75 g three times per day. Supply 6.25 grams.");
+  assert.deepEqual(fields, {
+    medicine: "Samplebase", strength: "1.25%", dose: "0.75 g", route: "", frequency: "three times per day", quantity: "6.25 grams",
+  });
+  assert.deepEqual(verifyRx(fields, [], []).findings.map(f => f.code), ["missing:route"]);
+});
+
+test("contradictory or ambiguous clauses leave affected fields unresolved", () => {
+  const initial = "Samplebase 3% cream. Apply a thin layer topically five times daily.";
+  const conflict = extractRx(initial + " Apply a thin layer topically twice daily. Supply 3 g. Supply 7.5 g.");
+  assert.deepEqual(conflict, {
+    medicine: "Samplebase", strength: "3%", dose: "a thin layer", route: "topically", frequency: "", quantity: "",
+  });
+  const ambiguous = extractRx(initial + " Apply according to whichever schedule is current. Supply 3 g. Supply two or three tubes.");
+  assert.deepEqual([ambiguous.dose, ambiguous.route, ambiguous.frequency, ambiguous.quantity], ["", "", "", ""]);
+});
+
 test("review reports both recorded ingredient matches and one interpretable label discrepancy", () => {
   const fields = { ...extractRx(original), route: "oral", frequency: "twice daily" };
   const result = verifyRx(fields, ["loratadine"], ["Claritin Allergy 10 mg tablet"]);
