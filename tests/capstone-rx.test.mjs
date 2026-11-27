@@ -23,8 +23,16 @@ test("a sentence-form cream order extracts only the six stated values, including
   });
   const checked = verifyRx(fields, ["none reported"], ["none reported"]);
   assert.equal(checked.status, "review");
-  assert.equal(checked.ruleVersion, "typed-rx-2026-11-27.2");
+  assert.equal(checked.ruleVersion, "typed-rx-2026-11-27.3");
   assert.ok(checked.unchecked.some(message => message.includes("Daily dose and frequency")));
+});
+
+test("a written route survives singular and adverbial wording", () => {
+  for (const route of ["topical", "topically"]) {
+    const fields = extractRx(`Abreva 10% cream. Apply a thin layer ${route} once daily. Supply 3.25 g.`);
+    assert.equal(fields.route, route);
+    assert.deepEqual(verifyRx(fields, ["docosanol"], ["Abreva"]).findings.map(f => f.code), ["allergy:docosanol", "duplicate:docosanol"]);
+  }
 });
 
 test("free text preserves decimals and leaves an unstated route for the reviewer", () => {

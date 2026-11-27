@@ -2,7 +2,7 @@ export const RX_KEYS = ["medicine", "strength", "dose", "route", "frequency", "q
 type Field = typeof RX_KEYS[number];
 export type RxFields = Record<Field, string>;
 export type RxInput = { original: string; fields: RxFields; allergies: string[]; medications: string[] };
-export const RX_RULE_VERSION = "typed-rx-2026-11-27.2";
+export const RX_RULE_VERSION = "typed-rx-2026-11-27.3";
 export const RX_SOURCE_DATE = "2026-11-27";
 export const EMPTY_RX: RxFields = { medicine: "", strength: "", dose: "", route: "", frequency: "", quantity: "" };
 const CLARITIN_LABEL = "https://www.claritin.ca/products/claritin/24-hour-tablets";
@@ -26,6 +26,13 @@ export function isRxInput(value: unknown): value is RxInput {
   return record(fields) && RX_KEYS.every(key => typeof fields[key] === "string" && fields[key].length <= 160)
     && validList(value.allergies) && validList(value.medications);
 }
+
+const doseText = String.raw`\d+(?:\.\d+)?\s*(?:tablets?|capsules?|g|mL)|(?:a )?(?:thin layer|small amount)`;
+const routeText = "by mouth|oral(?:ly)?|topical(?:ly)?";
+const frequencyText = String.raw`(?:once|twice|(?:three|four|five|six) times) (?:daily|a day|per day)|daily|every \d+ hours?`;
+const explicitDirections = new RegExp(
+  String.raw`^(?:sig:\s*)?(?:take|apply)\s+(${doseText})(?:\s+(${routeText}))?\s+(${frequencyText})\.?$`, "i",
+);
 
 const labels: Record<string, Field> = {
   medicine: "medicine", medication: "medicine", drug: "medicine", product: "medicine", "drug name": "medicine",
@@ -64,7 +71,7 @@ export function extractRx(text: string): RxFields {
       put("medicine", header[1]); put("strength", header[2]);
       continue;
     }
-    const directions = /^(?:sig:\s*)?(?:take|apply)\s+(\d+(?:\.\d+)?\s*(?:tablets?|capsules?|g|mL)|(?:a )?thin layer)(?:\s+(by mouth|orally|topically))?\s+((?:once|twice|(?:three|four|five|six) times) (?:daily|a day|per day)|daily|every \d+ hours?)\.?$/i.exec(line);
+    const directions = explicitDirections.exec(line);
     if (directions) {
       put("dose", directions[1]);
       if (directions[2]) put("route", directions[2]);

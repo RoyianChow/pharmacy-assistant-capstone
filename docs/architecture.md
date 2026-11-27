@@ -1,4 +1,19 @@
-# Planned architecture
+# Pharmacy Assistant architecture
+
+## Implemented review records · November 27, 2026
+
+A patient submission holds a snapshot of the original answers, summary and contact details. An assessment worksheet can reference that submission. A typed prescription starts a standalone worksheet. A worksheet stores its revisions as one versioned document in `capstone_worksheets`. Each revision holds the inputs, check and optional decision. The server compares the version during save and recomputes findings when staff change the inputs. The dashboard can reopen both kinds of worksheets. See the [workflow diagram and evaluation](capstone-report.md).
+
+```mermaid
+erDiagram
+    PHARMACY_CASE ||--o{ REVIEW_EVENT : records
+    PHARMACY_CASE o|--o{ WORKSHEET : supplies_intake
+    WORKSHEET ||--|{ REVISION : contains
+    REVISION ||--o| RULE_CHECK : receives
+    RULE_CHECK ||--o| REVIEWER_DECISION : precedes
+```
+
+The diagram shows logical records. SQLite and PostgreSQL use separate tables for intake snapshots, dashboard status events and worksheet documents. Individual revisions, checks and decisions are nested in a worksheet. The sections below preserve the original design and October implementation baseline.
 
 > October 21, 2026 update: patient intake at `/assessment`, the Jev adapter, submission to `/pharmacy`, local SQLite and hosted PostgreSQL dashboard storage, Neon Auth staff access, and reviewer notes/status history are implemented. See [patient-assessment.md](patient-assessment.md), [pharmacy-dashboard.md](pharmacy-dashboard.md), and [neon-auth.md](neon-auth.md). Prescription verification and the original evaluation schema below remain planned.
 

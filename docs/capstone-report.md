@@ -45,6 +45,14 @@ In case `P-R10`, a fictional topical order put the product, directions and suppl
 
 The official OCP source opened from both the patient report and the staff worksheet using the keyboard. The citation check compares a finding with its expected published URL. Both medSask guideline PDFs were indexed and readable through search, but returned HTTP 403 on direct automated access in the test environment. Opening those two PDFs from every browser remains unverified. [Ontario College of Pharmacists](https://ocpinfo.com/pharmacy-professionals/expanded-scope-of-practice/minor-ailments/) · [Allergic rhinitis guideline](https://medsask.usask.ca/sites/medsask/files/2023-04/AllergicRhinitis_algorithm.pdf) · [Cold sore guideline](https://medsask.usask.ca/sites/medsask/files/2023-02/cold_sore_algorithm-2020.pdf)
 
+## What changed after the freeze
+
+The follow-up parser recognizes sentence boundaries before explicit instructions, preserves decimal amounts, transcribes named topical or oral routes and leaves conflicting values for clarification. An omitted route stays blank. Each new check records its rule version so a reviewer can identify which parser accompanied an earlier revision.
+
+Four new fictional prose orders were authored independently before running the changed parser. Its first revision (`.2`, commit `4b1fbd6`) passed 3/4 cases and matched 21/24 fields. It caught both expected issues. One order used the words “a small amount” and produced three false missing-field alerts. Revision `.3` adds that literal wording and the written route “topical”. On rerun, all four examples matched their six fields and expected findings, including the order with an omitted route and the unsupported product. Those reruns establish regression coverage. A new, unopened evaluation set would be needed for a new estimate of precision and recall. [Follow-up cases](../tests/capstone-prose-followup.test.mjs) · [Parser regression tests](../tests/capstone-rx.test.mjs)
+
+In a separate Chrome walkthrough of `.3`, a fresh fictional topical order preserved all six fields through save and reload. Its recorded allergy and current medicine produced exactly two ingredient findings. Reopening showed the `.3` stamp, and deletion was confirmed by a subsequent 404. The final code passed 169/169 automated tests, lint and the production build.
+
 ## Workflow and recovery checks
 
 | Exercise | Observed result |
