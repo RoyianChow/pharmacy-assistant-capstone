@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-27T08:38:16.533Z",
+  "commit": "716f82a1d5ce286083bc672af7a062eb835042f2",
+  "browser": "158.0.8127.37",
+  "method": "Automated staff workflow with a fictional record in the isolated local demo.",
+  "firstRevision": {
+    "status": "incomplete",
+    "findings": [
+      "Clarify the route with the source and enter the confirmed value.",
+      "The recorded allergy matches the selected active ingredient (loratadine). Review this entry.",
+      "The recorded current medication matches the selected active ingredient (loratadine). Review this entry."
+    ]
+  },
+  "secondRevision": {
+    "status": "review",
+    "originalRetained": true,
+    "reopenedFromDashboard": true,
+    "decision": "finish simulated review"
+  },
+  "staleWriteStatus": 409,
+  "changedInputDecisionStatus": 409,
+  "deletionStatus": 200,
+  "afterDeletion": 404
+}

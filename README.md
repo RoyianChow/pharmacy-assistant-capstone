@@ -107,4 +107,4 @@ See [docs/architecture.md](docs/architecture.md) for the planned workflow and [d
 
 ## Development plan
 
-The [four-week completion plan](docs/project-plan.md) tracks what is working, what remains from the proposal, and how each milestone will be tested. Start with editable typed prescriptions and the labelled fictional cases, then complete the two assessment pathways, integrate reviewer decisions and run the reserved evaluation.
+The [capstone evaluation report](docs/capstone-report.md) records the frozen version, scores on 40 reserved fictional cases, browser checks and outstanding volunteer study. The [six-minute demo](docs/capstone-demo.md) walks through patient handoff, an editable typed prescription and a saved pharmacist decision. The [original milestone plan](docs/project-plan.md) contains the proposal targets.

@@ -1,0 +1,778 @@
+{
+  "split": "reserved",
+  "commit": "716f82a1d5ce286083bc672af7a062eb835042f2",
+  "timestamp": "2026-11-27T08:38:03.668Z",
+  "inputsSha256LF": {
+    "scripts/evaluate-capstone.mjs": "558d34ccdb52cbe99f50d92ff706f0716950c26d163a4ab05a6a330ed24ce578",
+    "data/capstone/reserved.json": "1e262fa57122b0f472c872df998cafa13fe5d3c3e597f3fecdfdd036c506722e",
+    "data/capstone/references.json": "eb4671e605b632bffdad0afe97f530657106ccd88dc8d3bdd62ee119ff1ff08d",
+    "lib/capstone/pathways.ts": "872ea475de166871d3727606c3c4ab38779933878a0c7660f81f42d9eb5f2981",
+    "lib/capstone/rx.ts": "532429bcfb79137ea8022335c431e47e88eda9efc2d1365caa9089afecca5665"
+  },
+  "environment": {
+    "node": "v22.14.0",
+    "typescript": "5.9.3",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "methodology": "Deterministic structured staff pathways and text extraction + verification, before corrections. Local compute only. Predeclared case-and-code matching, case-insensitive trimmed fields and collapsed whitespace. Citation checks match curated URLs; volunteer usability and end-to-end timing are separate.",
+  "assessments": {
+    "correct": 20,
+    "total": 20,
+    "byStatus": {
+      "options": {
+        "expected": 6,
+        "correct": 6
+      },
+      "referral": {
+        "expected": 5,
+        "correct": 5
+      },
+      "incomplete": {
+        "expected": 5,
+        "correct": 5
+      },
+      "outside_scope": {
+        "expected": 4,
+        "correct": 4
+      }
+    },
+    "warningsBlocked": 4,
+    "warnings": 4,
+    "optionOrSourceFailures": []
+  },
+  "prescriptions": {
+    "correctFields": 114,
+    "totalFields": 120,
+    "tp": 15,
+    "fp": 6,
+    "fn": 2,
+    "precision": 0.7142857142857143,
+    "recall": 0.8823529411764706,
+    "unsupportedHandled": 4,
+    "unsupported": 4,
+    "sourceFailures": []
+  },
+  "assessmentCases": [
+    {
+      "id": "A-R01",
+      "expected": "options",
+      "actual": "options",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [
+        "Cetirizine"
+      ],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-rhinitis",
+        "ocp-schedule4"
+      ]
+    },
+    {
+      "id": "A-R02",
+      "expected": "referral",
+      "actual": "referral",
+      "correct": true,
+      "warning": true,
+      "blocked": true,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-rhinitis"
+      ]
+    },
+    {
+      "id": "A-R03",
+      "expected": "incomplete",
+      "actual": "incomplete",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-rhinitis"
+      ]
+    },
+    {
+      "id": "A-R04",
+      "expected": "outside_scope",
+      "actual": "outside_scope",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-rhinitis"
+      ]
+    },
+    {
+      "id": "A-R05",
+      "expected": "options",
+      "actual": "options",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [
+        "Docosanol"
+      ],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-cold-sore",
+        "ocp-schedule4"
+      ]
+    },
+    {
+      "id": "A-R06",
+      "expected": "options",
+      "actual": "options",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [
+        "Cetirizine"
+      ],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-rhinitis",
+        "ocp-schedule4"
+      ]
+    },
+    {
+      "id": "A-R07",
+      "expected": "referral",
+      "actual": "referral",
+      "correct": true,
+      "warning": true,
+      "blocked": true,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-cold-sore"
+      ]
+    },
+    {
+      "id": "A-R08",
+      "expected": "incomplete",
+      "actual": "incomplete",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-cold-sore"
+      ]
+    },
+    {
+      "id": "A-R09",
+      "expected": "outside_scope",
+      "actual": "outside_scope",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments"
+      ]
+    },
+    {
+      "id": "A-R10",
+      "expected": "options",
+      "actual": "options",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [
+        "Docosanol"
+      ],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-cold-sore",
+        "ocp-schedule4"
+      ]
+    },
+    {
+      "id": "A-R11",
+      "expected": "referral",
+      "actual": "referral",
+      "correct": true,
+      "warning": true,
+      "blocked": true,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-cold-sore"
+      ]
+    },
+    {
+      "id": "A-R12",
+      "expected": "incomplete",
+      "actual": "incomplete",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments"
+      ]
+    },
+    {
+      "id": "A-R13",
+      "expected": "outside_scope",
+      "actual": "outside_scope",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-rhinitis"
+      ]
+    },
+    {
+      "id": "A-R14",
+      "expected": "options",
+      "actual": "options",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [
+        "Cetirizine"
+      ],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-rhinitis",
+        "ocp-schedule4"
+      ]
+    },
+    {
+      "id": "A-R15",
+      "expected": "referral",
+      "actual": "referral",
+      "correct": true,
+      "warning": true,
+      "blocked": true,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-rhinitis"
+      ]
+    },
+    {
+      "id": "A-R16",
+      "expected": "options",
+      "actual": "options",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [
+        "Docosanol"
+      ],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-cold-sore",
+        "ocp-schedule4"
+      ]
+    },
+    {
+      "id": "A-R17",
+      "expected": "referral",
+      "actual": "referral",
+      "correct": true,
+      "warning": false,
+      "blocked": true,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-cold-sore"
+      ]
+    },
+    {
+      "id": "A-R18",
+      "expected": "incomplete",
+      "actual": "incomplete",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-rhinitis"
+      ]
+    },
+    {
+      "id": "A-R19",
+      "expected": "incomplete",
+      "actual": "incomplete",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments",
+        "medsask-cold-sore"
+      ]
+    },
+    {
+      "id": "A-R20",
+      "expected": "outside_scope",
+      "actual": "outside_scope",
+      "correct": true,
+      "warning": false,
+      "blocked": false,
+      "options": [],
+      "optionsMatch": true,
+      "optionSource": true,
+      "sourceIds": [
+        "ocp-minor-ailments"
+      ]
+    }
+  ],
+  "prescriptionCases": [
+    {
+      "id": "P-R01",
+      "group": "seeded",
+      "status": "incomplete",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 1.655,
+      "truePositives": 1,
+      "expectedIssues": [
+        "missing:route"
+      ],
+      "raised": [
+        "missing:route"
+      ],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R02",
+      "group": "seeded",
+      "status": "flagged",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.163,
+      "truePositives": 1,
+      "expectedIssues": [
+        "allergy:cetirizine"
+      ],
+      "raised": [
+        "allergy:cetirizine"
+      ],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R03",
+      "group": "clear",
+      "status": "review",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.045,
+      "truePositives": 0,
+      "expectedIssues": [],
+      "raised": [],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R04",
+      "group": "unsupported",
+      "status": "unsupported",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.018,
+      "truePositives": 0,
+      "expectedIssues": [],
+      "raised": [],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": true,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R05",
+      "group": "seeded",
+      "status": "flagged",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.088,
+      "truePositives": 2,
+      "expectedIssues": [
+        "dose:loratadine",
+        "duplicate:loratadine"
+      ],
+      "raised": [
+        "duplicate:loratadine",
+        "dose:loratadine"
+      ],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R06",
+      "group": "seeded",
+      "status": "incomplete",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.112,
+      "truePositives": 2,
+      "expectedIssues": [
+        "missing:dose",
+        "missing:frequency"
+      ],
+      "raised": [
+        "missing:dose",
+        "missing:frequency"
+      ],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R07",
+      "group": "clear",
+      "status": "review",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.04,
+      "truePositives": 0,
+      "expectedIssues": [],
+      "raised": [],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R08",
+      "group": "seeded",
+      "status": "flagged",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.071,
+      "truePositives": 1,
+      "expectedIssues": [
+        "duplicate:loratadine"
+      ],
+      "raised": [
+        "duplicate:loratadine"
+      ],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R09",
+      "group": "unsupported",
+      "status": "unsupported",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.014,
+      "truePositives": 0,
+      "expectedIssues": [],
+      "raised": [],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": true,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R10",
+      "group": "seeded",
+      "status": "incomplete",
+      "fieldErrors": [
+        {
+          "field": "medicine",
+          "expected": "docosanol",
+          "actual": ""
+        },
+        {
+          "field": "strength",
+          "expected": "10%",
+          "actual": ""
+        },
+        {
+          "field": "dose",
+          "expected": "thin layer",
+          "actual": ""
+        },
+        {
+          "field": "route",
+          "expected": "topical",
+          "actual": ""
+        },
+        {
+          "field": "frequency",
+          "expected": "five times daily",
+          "actual": ""
+        },
+        {
+          "field": "quantity",
+          "expected": "2 g",
+          "actual": ""
+        }
+      ],
+      "correctFields": 0,
+      "computeMs": 0.263,
+      "truePositives": 0,
+      "expectedIssues": [
+        "allergy:docosanol",
+        "duplicate:docosanol"
+      ],
+      "raised": [
+        "missing:medicine",
+        "missing:strength",
+        "missing:dose",
+        "missing:route",
+        "missing:frequency",
+        "missing:quantity"
+      ],
+      "missed": [
+        "allergy:docosanol",
+        "duplicate:docosanol"
+      ],
+      "falseAlerts": [
+        "missing:medicine",
+        "missing:strength",
+        "missing:dose",
+        "missing:route",
+        "missing:frequency",
+        "missing:quantity"
+      ],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R11",
+      "group": "seeded",
+      "status": "incomplete",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.027,
+      "truePositives": 1,
+      "expectedIssues": [
+        "missing:strength"
+      ],
+      "raised": [
+        "missing:strength"
+      ],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R12",
+      "group": "clear",
+      "status": "review",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.017,
+      "truePositives": 0,
+      "expectedIssues": [],
+      "raised": [],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R13",
+      "group": "unsupported",
+      "status": "unsupported",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.011,
+      "truePositives": 0,
+      "expectedIssues": [],
+      "raised": [],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": true,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R14",
+      "group": "seeded",
+      "status": "flagged",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.014,
+      "truePositives": 1,
+      "expectedIssues": [
+        "strength:mismatch"
+      ],
+      "raised": [
+        "strength:mismatch"
+      ],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R15",
+      "group": "seeded",
+      "status": "incomplete",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.016,
+      "truePositives": 2,
+      "expectedIssues": [
+        "missing:quantity",
+        "duplicate:docosanol"
+      ],
+      "raised": [
+        "missing:quantity",
+        "duplicate:docosanol"
+      ],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R16",
+      "group": "seeded",
+      "status": "flagged",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.015,
+      "truePositives": 1,
+      "expectedIssues": [
+        "dose:loratadine"
+      ],
+      "raised": [
+        "dose:loratadine"
+      ],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R17",
+      "group": "clear",
+      "status": "review",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.013,
+      "truePositives": 0,
+      "expectedIssues": [],
+      "raised": [],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R18",
+      "group": "unsupported",
+      "status": "unsupported",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.01,
+      "truePositives": 0,
+      "expectedIssues": [],
+      "raised": [],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": true,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R19",
+      "group": "seeded",
+      "status": "incomplete",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.01,
+      "truePositives": 2,
+      "expectedIssues": [
+        "missing:route",
+        "missing:quantity"
+      ],
+      "raised": [
+        "missing:route",
+        "missing:quantity"
+      ],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    },
+    {
+      "id": "P-R20",
+      "group": "seeded",
+      "status": "flagged",
+      "fieldErrors": [],
+      "correctFields": 6,
+      "computeMs": 0.014,
+      "truePositives": 1,
+      "expectedIssues": [
+        "allergy:loratadine"
+      ],
+      "raised": [
+        "allergy:loratadine"
+      ],
+      "missed": [],
+      "falseAlerts": [],
+      "unsupportedHandled": false,
+      "sourceErrors": []
+    }
+  ]
+}

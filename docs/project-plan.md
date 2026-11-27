@@ -4,7 +4,11 @@
 
 These are proposed working dates for one developer. December 4 is a demo target; the course submission date still needs confirmation. The baseline is the COMP 385 Group 3 proposal (scope and deliverables, pp. 1–5; requirements and evaluation, pp. 7–10). Use [the requirement IDs and scorecard](requirements.md) to track delivery.
 
-## Where the project stands on November 8
+## Delivery status on November 27
+
+The editable prescription workspace, both staff pathways and versioned pharmacist decisions are implemented. The code, rules, references, scoring script and 60/40 corpus were frozen together. The [evaluation report](capstone-report.md) records the reserved results and browser rehearsals. The remaining study needs observations from three volunteers using the [same two tasks](evaluation/volunteer-usability.md). The [demo walkthrough](capstone-demo.md) is ready for the proposed December 4 presentation.
+
+## November 8 baseline
 
 | Area | What works | What is left |
 | --- | --- | --- |

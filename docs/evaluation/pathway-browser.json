@@ -1,0 +1,178 @@
+{
+  "at": "2026-11-27T08:38:26.151Z",
+  "commit": "716f82a1d5ce286083bc672af7a062eb835042f2",
+  "browser": "158.0.8127.37",
+  "patient": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "questionsAnswered": 14,
+    "engineMode": "demo",
+    "outcome": "pharmacist",
+    "reachedSource": "https://ocpinfo.com/pharmacy-professionals/expanded-scope-of-practice/minor-ailments/",
+    "horizontalOverflow": false,
+    "consentAndStartKeyboard": true,
+    "handoff": {
+      "submitted": true,
+      "patientFieldsMatched": true,
+      "originalAnswersMatched": 14,
+      "sourceIntakeLinked": true,
+      "savedDecisionReloaded": true,
+      "warningEditRequiredFreshCheck": true,
+      "revisions": 2
+    }
+  },
+  "staff": {
+    "method": "One headless Chromium session against the local Next.js demo. Each sequential run starts with navigation to an empty staff worksheet and ends when its server-checked result appears. Includes UI entry, submission, local storage and rendering. Excludes human think time, source navigation and worksheet deletion. These timings measure automation, not participant usability.",
+    "count": 20,
+    "within20Seconds": 20,
+    "medianMs": 560.5,
+    "maxMs": 677,
+    "deletedNewWorksheets": 20,
+    "timings": [
+      {
+        "run": 1,
+        "condition": "rhinitis",
+        "expectedStatus": "options",
+        "durationMs": 612,
+        "viewport": "390x844",
+        "keyboardEntryAndSubmit": true,
+        "reachedSource": "https://ocpinfo.com/pharmacy-professionals/expanded-scope-of-practice/minor-ailments/"
+      },
+      {
+        "run": 2,
+        "condition": "cold_sores",
+        "expectedStatus": "incomplete",
+        "durationMs": 571,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 3,
+        "condition": "rhinitis",
+        "expectedStatus": "referral",
+        "durationMs": 609,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 4,
+        "condition": "cold_sores",
+        "expectedStatus": "outside_scope",
+        "durationMs": 677,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 5,
+        "condition": "cold_sores",
+        "expectedStatus": "options",
+        "durationMs": 602,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 6,
+        "condition": "rhinitis",
+        "expectedStatus": "incomplete",
+        "durationMs": 638,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 7,
+        "condition": "cold_sores",
+        "expectedStatus": "referral",
+        "durationMs": 567,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 8,
+        "condition": "rhinitis",
+        "expectedStatus": "outside_scope",
+        "durationMs": 554,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 9,
+        "condition": "rhinitis",
+        "expectedStatus": "options",
+        "durationMs": 271,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 10,
+        "condition": "cold_sores",
+        "expectedStatus": "incomplete",
+        "durationMs": 556,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 11,
+        "condition": "rhinitis",
+        "expectedStatus": "referral",
+        "durationMs": 565,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 12,
+        "condition": "cold_sores",
+        "expectedStatus": "outside_scope",
+        "durationMs": 536,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 13,
+        "condition": "cold_sores",
+        "expectedStatus": "options",
+        "durationMs": 556,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 14,
+        "condition": "rhinitis",
+        "expectedStatus": "incomplete",
+        "durationMs": 539,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 15,
+        "condition": "cold_sores",
+        "expectedStatus": "referral",
+        "durationMs": 554,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 16,
+        "condition": "rhinitis",
+        "expectedStatus": "outside_scope",
+        "durationMs": 580,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 17,
+        "condition": "rhinitis",
+        "expectedStatus": "options",
+        "durationMs": 555,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 18,
+        "condition": "cold_sores",
+        "expectedStatus": "incomplete",
+        "durationMs": 550,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 19,
+        "condition": "rhinitis",
+        "expectedStatus": "referral",
+        "durationMs": 565,
+        "viewport": "1280x900"
+      },
+      {
+        "run": 20,
+        "condition": "cold_sores",
+        "expectedStatus": "outside_scope",
+        "durationMs": 554,
+        "viewport": "1280x900"
+      }
+    ]
+  }
+}
