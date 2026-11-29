@@ -1,4 +1,4 @@
-import type { Answer, AssessmentResult, SummaryItem } from "../assessment/types";
+import type { Answer, AssessmentResult, IntakeProvenance, SummaryItem } from "../assessment/types";
 
 export type CaseStatus = "new" | "in_review" | "completed";
 export type CaseSort = "newest" | "oldest" | "updated";
@@ -17,6 +17,7 @@ export type CaseListItem = {
 };
 export type ReviewEvent = { status: CaseStatus; reviewerName: string; notes: string; createdAt: string };
 export type PharmacyCase = CaseListItem & {
+  intakeProvenance?: IntakeProvenance;
   answers: Answer[];
   summary: SummaryItem[];
   result: AssessmentResult;

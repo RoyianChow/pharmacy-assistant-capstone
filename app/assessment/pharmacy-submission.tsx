@@ -7,10 +7,11 @@ import type { PatientDetails, SubmissionReceipt } from "@/lib/pharmacy/types";
 import { readSubmissionResponse } from "@/lib/pharmacy/submission-response";
 
 export type SavedHandoff = { receipt: SubmissionReceipt; patient: PatientDetails };
-type SubmissionPayload = { submissionKey: string; patient: PatientDetails; answers: Answer[]; consentToShare: true };
+type SubmissionPayload = { submissionKey: string; patient: PatientDetails; answers: Answer[]; consentToShare: true; stepReceipts: (string | null)[] };
 
-export default function PharmacySubmission({ answers, submissionKey, onSubmitted }: {
+export default function PharmacySubmission({ answers, submissionKey, stepReceipts, onSubmitted }: {
   answers: Answer[];
+  stepReceipts: (string | null)[];
   submissionKey: string;
   onSubmitted: (handoff: SavedHandoff) => void;
 }) {
@@ -20,6 +21,7 @@ export default function PharmacySubmission({ answers, submissionKey, onSubmitted
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [frozen, setFrozen] = useState(false);
+  const [removed, setRemoved] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState<SavedHandoff | null>(null);
   const request = useRef<AbortController | null>(null);
@@ -41,6 +43,7 @@ export default function PharmacySubmission({ answers, submissionKey, onSubmitted
         submissionKey,
         patient: { displayName: displayName.trim(), contactPreference, contact: contactPreference === "in_person" ? "" : contact.trim() },
         answers: answers.map(answer => ({ ...answer })),
+        stepReceipts: [...stepReceipts],
         consentToShare: true,
       };
     }
@@ -59,6 +62,7 @@ export default function PharmacySubmission({ answers, submissionKey, onSubmitted
       const data = await readSubmissionResponse(res);
       if (request.current !== attempt) return;
       if (!data.ok) {
+        if (res.status === 410) setRemoved(true);
         // Validation failures occur before a record is saved, so correcting the form is safe.
         if (data.canCorrect) { payload.current = null; setFrozen(false); }
         setError(data.message);
@@ -76,6 +80,8 @@ export default function PharmacySubmission({ answers, submissionKey, onSubmitted
       if (request.current === attempt) { request.current = null; setBusy(false); }
     }
   }
+
+  if (removed) return <section className="assessment-handoff" role="status"><h3>Assessment removed</h3><p>{error}</p></section>;
 
   if (saved) return (
     <section className="assessment-handoff assessment-handoff-saved" aria-labelledby="pharmacy-receipt-title">

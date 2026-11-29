@@ -35,6 +35,8 @@ export async function readSubmissionResponse(response: Response): Promise<Submis
     message = "Please use this site's pharmacy pages.";
   } else if (response.status === 409) {
     message = "This submission key was already used for different details. Start a new submission.";
+  } else if (response.status === 410) {
+    message = "This assessment was deleted. Start a new assessment to send another case.";
   } else if (response.status === 429) {
     message = "Please wait a minute before retrying this same submission.";
   } else if (response.status >= 500) {

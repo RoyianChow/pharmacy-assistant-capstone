@@ -9,6 +9,27 @@ export type Question = {
   options?: { value: string; label: string }[];
 };
 export type Answer = { questionId: string; value: string };
+export type ProviderRun = {
+  requestedModel: string;
+  returnedModel?: string;
+  promptVersion: string;
+  questionChoice?: string;
+  intentChoice?: string;
+};
+export type IntakeStep = {
+  index: number;
+  output: string;
+  mode: Mode;
+  at: string;
+  intakeVersion: string;
+  provider?: ProviderRun;
+};
+export type IntakeProvenance = {
+  screeningVersion: string;
+  referenceVersion: string;
+  expectedSteps: number;
+  verifiedSteps: IntakeStep[];
+};
 export type SummaryItem = { questionId: string; label: string; value: string };
 export type AssessmentResult = {
   kind: "emergency" | "urgent" | "pharmacist" | "outside_scope" | "incomplete";
@@ -20,6 +41,7 @@ export type AssessmentResult = {
 };
 export type ChatResponse = {
   mode: Mode;
+  stepReceipt?: string;
   notice?: string;
   reply?: string;
   retryAnswer?: boolean;

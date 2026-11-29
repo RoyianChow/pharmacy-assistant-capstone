@@ -1,4 +1,5 @@
 import "server-only";
+import type { ProviderRun } from "./types";
 
 type AssessmentState = {
   answers: { questionId: string; value: string }[];
@@ -9,6 +10,7 @@ type QuestionCandidate = { id: string; text: string };
 
 export type QuestionSelection = {
   questionId: string;
+  provider?: ProviderRun;
   mode: "demo" | "jev" | "fallback" | "guided";
   notice?: string;
   reply?: string;
@@ -138,9 +140,15 @@ export async function chooseNextQuestion(
     return { questionId: first.id, mode: "guided" };
   }
 
+  const model = process.env.TYPESAFE_MODEL?.trim() || "jev-1.13.0";
+  // Only short model identifiers from the request and validated response belong in a case.
+  const identifier = (value: unknown) => typeof value === "string" && value !== apiKey &&
+    /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,79}$/.test(value) ? value : "unreported";
+  const attempted: ProviderRun = { requestedModel: identifier(model), promptVersion: "jev-intake-2026-11-29.1" };
   const fallback: QuestionSelection = {
     questionId: first.id,
     mode: "fallback",
+    provider: attempted,
     notice: FALLBACK_NOTICE,
   };
 
@@ -155,7 +163,7 @@ export async function chooseNextQuestion(
       redirect: "error",
       signal: AbortSignal.timeout(12_000),
       body: JSON.stringify({
-        model: process.env.TYPESAFE_MODEL?.trim() || "jev-1.13.0",
+        model,
         state: {
           answers: state.answers,
           latestQuestion: state.latestQuestion,
@@ -214,24 +222,27 @@ export async function chooseNextQuestion(
     // These questions are all required and already approved. Uncertainty about
     // their order is not a service outage or a clinical risk.
     if (!selection) return fallback;
+    const provider = { ...attempted, returnedModel: identifier(isRecord(payload) ? payload.model : undefined), questionChoice: selection.questionId };
     // The product explicitly offers these answers. Never let a model classify
     // them as unrelated and trap the person in a retry loop.
     if (interpretReply && latest && (UNKNOWN_REPLY.test(latest.value.trim()) || NEGATIVE_REPLY.test(latest.value.trim()))) {
       return {
         questionId: selection.questionId,
         mode: "jev",
+        provider,
         reply: UNKNOWN_REPLY.test(latest.value.trim()) ? REPLIES.uncertain : REPLIES.answered,
         retryAnswer: false,
       };
     }
     const intent = interpretReply ? parseJevChoice(payload, INTENTS, "response_intent") : null;
     if (!intent || intent.confidence < INTENT_MINIMUM_CONFIDENCE) {
-      return { questionId: selection.questionId, mode: "jev" };
+      return { questionId: selection.questionId, mode: "jev", provider };
     }
     const intentId = intent.questionId as Intent;
     return {
       questionId: selection.questionId,
       mode: "jev",
+      provider: { ...provider, intentChoice: intentId },
       reply: intentId === "clarification_request"
         ? CLARIFICATIONS[state.latestQuestion!.id] ?? REPLIES.clarification_request
         : REPLIES[intentId],

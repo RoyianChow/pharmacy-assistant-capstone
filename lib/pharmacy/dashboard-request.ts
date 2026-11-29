@@ -5,6 +5,7 @@ export class DashboardRequestError extends Error {
     message: string,
     public readonly status: number | null = null,
     public readonly kind: DashboardRequestErrorKind = "http",
+    public readonly worksheetHref?: string,
   ) {
     super(message);
     this.name = "DashboardRequestError";
@@ -48,6 +49,13 @@ export async function fetchDashboard<T>(url: string, init: RequestInit = {}): Pr
       // HTTP status is enough to explain a rejection. An intermediary's body
       // may be HTML, contain private implementation details, or never finish.
       void response.body?.cancel().catch(() => {});
+      if (init.method === "DELETE" && response.status === 409) {
+        const linked = /^worksheet\/(assessment|prescription)\/([a-f0-9-]{36})$/i.exec(response.headers?.get("X-Linked-Worksheet") ?? "");
+        if (linked) {
+          const href = linked[1] === "assessment" ? "/pharmacy/pathways?review=" + linked[2] : "/prescriptions?review=" + linked[2] + "#typed-prescription";
+          throw new DashboardRequestError("Remove the linked worksheet before deleting this intake.", 409, "http", href);
+        }
+      }
       throw new DashboardRequestError(httpMessage(response.status), response.status);
     }
 

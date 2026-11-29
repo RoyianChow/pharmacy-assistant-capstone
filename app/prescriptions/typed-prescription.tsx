@@ -2,6 +2,8 @@
 
 import { useCallback, useMemo, useState } from "react";
 import ReviewPanel from "@/app/components/capstone-review";
+import { unresolvedDraftInputs } from "@/lib/capstone/draft";
+import type { ReviewRecord } from "@/lib/capstone/review-types";
 import { EMPTY_RX, RX_KEYS, RX_PRODUCTS, extractRx, isRxInput, verifyRx, type RxFields } from "@/lib/capstone/rx";
 import "./typed-prescription.css";
 
@@ -21,13 +23,16 @@ export default function TypedPrescription() {
   const [parsedText, setParsedText] = useState<string | null>(null);
   const [fields, setFields] = useState<RxFields>({ ...EMPTY_RX });
   const [allergies, setAllergies] = useState("");
+  const [source, setSource] = useState<ReviewRecord["sourceAssessment"]>();
   const [medications, setMedications] = useState("");
   const input = useMemo(() => ({ original, fields, allergies: list(allergies), medications: list(medications) }), [original, fields, allergies, medications]);
   const extracted = parsedText !== null && original === parsedText;
   const valid = isRxInput(input);
   const result = extracted && valid ? verifyRx(fields, input.allergies, input.medications) : null;
-  const restore = useCallback((saved: unknown) => {
+  const draftFindings = source && extracted && valid ? unresolvedDraftInputs(source.ingredient, input) : [];
+  const restore = useCallback((saved: unknown, record: ReviewRecord) => {
     if (!isRxInput(saved)) return;
+    setSource(record.sourceAssessment);
     setOriginal(saved.original); setParsedText(saved.original); setFields(saved.fields);
     setAllergies(saved.allergies.join("\n")); setMedications(saved.medications.join("\n"));
   }, []);
@@ -69,7 +74,8 @@ export default function TypedPrescription() {
     </div>
     {extracted && !valid && <p role="alert">Use up to 20 entries per profile list, with a maximum of 160 characters per entry.</p>}
     {result && <section className="typed-rx-findings" aria-label="Current prescription findings">
-      <h3>{statuses[result.status]}</h3>
+      <h3>{statuses[draftFindings.length ? "incomplete" : result.status]}</h3>
+      {draftFindings.length > 0 && <ul>{draftFindings.map(message => <li key={message}>{message}</li>)}</ul>}
       {result.findings.length > 0 && <ul>{result.findings.map(finding => <li key={finding.code}>
         {finding.message} <a href={finding.source} target="_blank" rel="noreferrer">Reference</a>
       </li>)}</ul>}

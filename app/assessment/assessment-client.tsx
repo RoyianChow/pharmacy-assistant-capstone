@@ -94,7 +94,7 @@ export default function AssessmentClient() {
     if (confirmRestart) keepConversation.current?.focus();
   }, [confirmRestart]);
 
-  const requestAssessment = useCallback(async (nextAnswers: Answer[]) => {
+  const requestAssessment = useCallback(async (nextAnswers: Answer[], session = submissionKey) => {
     if (controller.current) return;
     const request = new AbortController();
     controller.current = request;
@@ -109,7 +109,7 @@ export default function AssessmentClient() {
       const res = await fetch("/api/assessment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers: nextAnswers, consent: true, providerConsent: configuredMode === "jev" }),
+        body: JSON.stringify({ answers: nextAnswers, submissionKey: session, consent: true, providerConsent: configuredMode === "jev" }),
         signal: request.signal,
         cache: "no-store",
       });
@@ -121,7 +121,9 @@ export default function AssessmentClient() {
         setAnswers(nextAnswers.slice(0, -1));
         setHistory((previous) => previous.slice(0, -1));
       }
-      setResponse(data as ChatResponse);
+      // A clarification repeats the previous question after removing the rejected answer.
+      // Its original receipt already describes that question and its accepted prefix.
+      setResponse(previous => data.retryAnswer ? { ...data, stepReceipt: previous?.stepReceipt } : data);
       setPending(null);
       setDraft("");
       setChoiceFilter("");
@@ -135,7 +137,7 @@ export default function AssessmentClient() {
         setBusy(false);
       }
     }
-  }, [configuredMode]);
+  }, [configuredMode, submissionKey]);
 
   const mode: Mode | null = response?.mode ?? configuredMode;
   const question = pending === null ? response?.question : undefined;
@@ -149,9 +151,10 @@ export default function AssessmentClient() {
 
   function start() {
     if (!consent || !configuredMode || controller.current) return;
-    setSubmissionKey(crypto.randomUUID());
+    const session = crypto.randomUUID();
+    setSubmissionKey(session);
     setStarted(true);
-    void requestAssessment([]);
+    void requestAssessment([], session);
   }
 
   function submitAnswer(value: string, label = value) {
@@ -283,7 +286,7 @@ export default function AssessmentClient() {
               {question && history.length > 0 && !busy && <div className="assessment-correction"><button type="button" className="assessment-text-button" onClick={changePreviousAnswer}>Change my previous answer</button></div>}
               {busy && <div className="assessment-loading" role="status"><span className="assessment-loading-dots" aria-hidden="true"><i /><i /><i /></span><span>{slowResponse ? "Still working on your next question. Your answers are safe here." : history.length ? "Considering your answer…" : "Opening your conversation…"}</span></div>}
               {error && <div className="assessment-error" role="alert"><strong>Let’s try that again.</strong><p>{error}</p><div><button className="assessment-secondary" type="button" onClick={() => pending !== null && void requestAssessment(pending)}>Retry</button>{history.length > 0 && <button type="button" className="assessment-text-button" onClick={changePreviousAnswer}>Change my last answer</button>}</div></div>}
-              {result && <article className={`assessment-result assessment-result-${result.kind}`}><p className="assessment-eyebrow">YOUR NEXT STEP</p><h2 ref={resultHeading} tabIndex={-1}>{result.title}</h2><p>{result.message}</p><div className="assessment-prescription"><h3>What about a prescription?</h3><p>{result.prescription}</p></div><h3>What to do next</h3><ol>{result.nextSteps.map((step, index) => <li key={index}>{step}</li>)}</ol>{result.kind === "emergency" && <a className="assessment-primary" href="tel:911">Call 911 <Icon name="arrow" size={18} /></a>}{canSubmitAssessment(answers, result) && submissionKey && <PharmacySubmission key={submissionKey} answers={answers} submissionKey={submissionKey} onSubmitted={setSavedHandoff} />}<div className="assessment-result-actions"><button className="assessment-secondary" type="button" onClick={downloadSummary}><Icon name="download" size={17} />Download my summary</button><button type="button" className="assessment-text-button" onClick={restart}>Start a new assessment</button></div><p className="assessment-result-note">Your summary contains the answers you entered and this suggested next step. It is not a diagnosis or prescription.</p><div className="assessment-sources"><h3>Learn more from official sources</h3>{result.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.title}<span aria-hidden="true">↗</span><span className="assessment-visually-hidden"> (opens in a new tab)</span></a>)}</div></article>}
+              {result && <article className={`assessment-result assessment-result-${result.kind}`}><p className="assessment-eyebrow">YOUR NEXT STEP</p><h2 ref={resultHeading} tabIndex={-1}>{result.title}</h2><p>{result.message}</p><div className="assessment-prescription"><h3>What about a prescription?</h3><p>{result.prescription}</p></div><h3>What to do next</h3><ol>{result.nextSteps.map((step, index) => <li key={index}>{step}</li>)}</ol>{result.kind === "emergency" && <a className="assessment-primary" href="tel:911">Call 911 <Icon name="arrow" size={18} /></a>}{canSubmitAssessment(answers, result) && submissionKey && <PharmacySubmission key={submissionKey} answers={answers} submissionKey={submissionKey} stepReceipts={[...history.map(turn => turn.response.stepReceipt ?? null), response?.stepReceipt ?? null]} onSubmitted={setSavedHandoff} />}<div className="assessment-result-actions"><button className="assessment-secondary" type="button" onClick={downloadSummary}><Icon name="download" size={17} />Download my summary</button><button type="button" className="assessment-text-button" onClick={restart}>Start a new assessment</button></div><p className="assessment-result-note">Your summary contains the answers you entered and this suggested next step. It is not a diagnosis or prescription.</p><div className="assessment-sources"><h3>Learn more from official sources</h3>{result.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.title}<span aria-hidden="true">↗</span><span className="assessment-visually-hidden"> (opens in a new tab)</span></a>)}</div></article>}
             </div>
             {question?.kind === "text" && <form className="assessment-composer" onSubmit={submitText}><label htmlFor="assessment-answer">{response?.retryAnswer ? "Try answering this question again" : "Your answer"}</label><div><textarea id="assessment-answer" rows={2} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Type your answer here…" aria-describedby="assessment-input-note" aria-invalid={draft.length > answerLimit || undefined} disabled={busy} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); submitAnswer(draft); } }} /><button type="submit" disabled={!draft.trim() || busy || draft.length > answerLimit} aria-label="Send your answer"><span>Send</span><Icon name="arrow" size={18} /></button></div><p id="assessment-input-note" className={draft.length > answerLimit ? "assessment-input-too-long" : undefined}>{draft.length > answerLimit ? `Please remove ${draft.length - answerLimit} character${draft.length - answerLimit === 1 ? "" : "s"} before sending. Your full draft is still here.` : "Fictional details only. Enter to send; Shift + Enter for a new line."}<span>{draft.length.toLocaleString("en-CA")}/{answerLimit.toLocaleString("en-CA")}</span></p></form>}
             <footer className="assessment-chat-footer"><span>{result ? "Conversation complete" : `${answers.length} ${answers.length === 1 ? "answer" : "answers"} shared${response?.progress.total ? ` · about ${Math.max(0, response.progress.total - answers.length)} to go` : ""}`}</span><span>For demonstration only</span></footer>

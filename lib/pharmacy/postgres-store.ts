@@ -8,7 +8,7 @@ import { PharmacyError } from "./validation";
 import type { ValidReview, ValidSubmission } from "./validation";
 import type { CaseFilters, CaseListItem, CaseStatus, DashboardResponse, PharmacyCase, ReviewEvent, SubmissionReceipt } from "./types";
 
-type Snapshot = Pick<PharmacyCase, "patient" | "answers" | "summary" | "result" | "concern">;
+type Snapshot = Pick<PharmacyCase, "patient" | "answers" | "summary" | "result" | "concern" | "intakeProvenance">;
 type CaseRow = {
   id: string;
   reference: string;
@@ -69,15 +69,47 @@ export class PostgresPharmacyStore {
   async saveWorksheet(record: ReviewRecord, previous: number) {
     await this.ensureSchema();
     const values = [record.id, record.kind, record.version, new Date().toISOString(), JSON.stringify(record)];
+    if (previous === 0 && record.sourceCaseId) {
+      return this.transaction(async client => {
+        const intake = await client.query("SELECT id FROM pharmacy_cases WHERE id=$1 FOR KEY SHARE", [record.sourceCaseId]);
+        if (!intake.rowCount) throw new PharmacyError("The linked assessment was removed. Refresh the dashboard.", 404);
+        const saved = await client.query("INSERT INTO capstone_worksheets(id,kind,version,updated,body) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING", values);
+        return saved.rowCount === 1;
+      });
+    }
     const result = previous === 0
       ? await this.pool.query("INSERT INTO capstone_worksheets(id,kind,version,updated,body) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING", values)
       : await this.pool.query("UPDATE capstone_worksheets SET version=$3,updated=$4,body=$5 WHERE id=$1 AND kind=$2 AND version=$6", [...values, previous]);
     return result.rowCount === 1;
   }
 
+  async saveWorksheetWithDraft(parent: ReviewRecord, previous: number, draft: ReviewRecord) {
+    await this.ensureSchema();
+    return this.transaction(async client => {
+      const at = new Date().toISOString();
+      const updated = await client.query("UPDATE capstone_worksheets SET version=$1,updated=$2,body=$3 WHERE id=$4 AND version=$5",
+        [parent.version, at, JSON.stringify(parent), parent.id, previous]);
+      if (!updated.rowCount) return false;
+      await client.query("INSERT INTO capstone_worksheets(id,kind,version,updated,body) VALUES ($1,$2,$3,$4,$5)",
+        [draft.id, draft.kind, draft.version, at, JSON.stringify(draft)]);
+      return true;
+    });
+  }
+
+  async saveDraftDecision(record: ReviewRecord, previous: number, parent: ReviewRecord) {
+    await this.ensureSchema();
+    return this.transaction(async client => {
+      const source = await client.query("SELECT id FROM capstone_worksheets WHERE id=$1 AND version=$2 FOR SHARE", [parent.id, parent.version]);
+      if (!source.rowCount) return false;
+      return (await client.query("UPDATE capstone_worksheets SET version=$1,updated=$2,body=$3 WHERE id=$4 AND version=$5",
+        [record.version, new Date().toISOString(), JSON.stringify(record), record.id, previous])).rowCount === 1;
+    });
+  }
+
   async deleteWorksheet(id: string, version: number) {
     await this.ensureSchema();
-    return (await this.pool.query("DELETE FROM capstone_worksheets WHERE id=$1 AND version=$2", [id, version])).rowCount === 1;
+    return (await this.pool.query(`DELETE FROM capstone_worksheets WHERE id=$1 AND version=$2 AND NOT EXISTS
+      (SELECT 1 FROM capstone_worksheets child WHERE child.body::jsonb #>> '{sourceAssessment,id}'=$1)`, [id, version])).rowCount === 1;
   }
 
   private async transaction<T>(
@@ -141,6 +173,7 @@ export class PostgresPharmacyStore {
         );
         CREATE INDEX IF NOT EXISTS pharmacy_cases_status_created
           ON pharmacy_cases(status, created_at DESC);
+        CREATE TABLE IF NOT EXISTS deleted_submission_keys (submission_key TEXT PRIMARY KEY);
         CREATE TABLE IF NOT EXISTS pharmacy_review_events (
           id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
           case_id TEXT NOT NULL REFERENCES pharmacy_cases(id),
@@ -163,9 +196,13 @@ export class PostgresPharmacyStore {
       .digest("hex");
     const snapshot: Snapshot = {
       patient: input.patient, answers: input.answers, summary: input.summary,
-      result: input.result, concern: input.concern,
+      result: input.result, concern: input.concern, intakeProvenance: input.intakeProvenance,
     };
     return this.transaction(async (client) => {
+      // Serialize a receipt retry with deletion of the same submitted case.
+      await client.query("SELECT pg_advisory_xact_lock(385, hashtext($1))", [input.submissionKey]);
+      const removed = await client.query("SELECT 1 FROM deleted_submission_keys WHERE submission_key=$1", [input.submissionKey]);
+      if (removed.rowCount) throw new PharmacyError("This submission was deleted. Start a new assessment to send another case.", 410);
       for (let attempt = 0; attempt < 10; attempt += 1) {
         const id = randomUUID();
         const reference = `MA-${id.replaceAll("-", "").slice(0, 12).toUpperCase()}`;
@@ -195,6 +232,24 @@ export class PostgresPharmacyStore {
         // Only the random id/reference collided; retry using a fresh pair.
       }
       throw new Error("Unable to allocate a pharmacy case reference.");
+    });
+  }
+
+  async deleteCase(id: string, version: number) {
+    await this.ensureSchema();
+    await this.transaction(async client => {
+      const lookup = await client.query("SELECT submission_key FROM pharmacy_cases WHERE id=$1", [id]);
+      if (!lookup.rowCount) throw new PharmacyError("Assessment not found.", 404);
+      const key: string = lookup.rows[0].submission_key;
+      await client.query("SELECT pg_advisory_xact_lock(385, hashtext($1))", [key]);
+      const current = await client.query("SELECT version FROM pharmacy_cases WHERE id=$1 FOR UPDATE", [id]);
+      if (!current.rowCount) throw new PharmacyError("Assessment not found.", 404);
+      if (current.rows[0].version !== version) throw new PharmacyError("This assessment changed. Reload the case before deleting it.", 409);
+      const linked = await client.query("SELECT id,kind FROM capstone_worksheets WHERE body::jsonb ->> 'sourceCaseId' = $1 ORDER BY kind DESC LIMIT 1", [id]);
+      if (linked.rowCount) throw new PharmacyError("Remove the linked worksheet before deleting this intake.", 409, `worksheet/${linked.rows[0].kind}/${linked.rows[0].id}`);
+      await client.query("INSERT INTO deleted_submission_keys(submission_key) VALUES ($1)", [key]);
+      await client.query("DELETE FROM pharmacy_review_events WHERE case_id=$1", [id]);
+      await client.query("DELETE FROM pharmacy_cases WHERE id=$1", [id]);
     });
   }
 

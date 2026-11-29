@@ -1,7 +1,8 @@
 import "server-only";
 import { assess, summarize, validateAnswers } from "../assessment/engine";
+import { intakeProvenance } from "../assessment/provenance";
 import { canSubmitAssessment } from "./types";
-import type { Answer, AssessmentResult, SummaryItem } from "../assessment/types";
+import type { Answer, AssessmentResult, IntakeProvenance, SummaryItem } from "../assessment/types";
 import type { CaseFilters, CaseStatus, PatientDetails } from "./types";
 
 export class PharmacyError extends Error {
@@ -9,6 +10,7 @@ export class PharmacyError extends Error {
 }
 
 export type ValidSubmission = {
+  intakeProvenance: IntakeProvenance;
   submissionKey: string;
   patient: PatientDetails;
   answers: Answer[];
@@ -58,7 +60,8 @@ export function validateSubmission(input: unknown): ValidSubmission {
   if (!canSubmitAssessment(answers, result)) throw new PharmacyError("This assessment cannot join the routine pharmacy queue. Follow the care guidance shown in your assessment.");
   const summary = summarize(answers);
   const concern = summary.find(item => item.questionId === "concern")?.value ?? "Other concern";
-  return { submissionKey, patient: { displayName, contactPreference, contact }, answers, result, summary, concern };
+  return { submissionKey, patient: { displayName, contactPreference, contact }, answers, result, summary, concern,
+    intakeProvenance: intakeProvenance(submissionKey, answers, result, body.stepReceipts) };
 }
 
 export function validateStatus(input: unknown): CaseStatus {

@@ -1,7 +1,8 @@
 import { connection } from "next/server";
 import { assess, getQuestion, nextQuestions, summarize, validateAnswers } from "@/lib/assessment/engine";
 import { chooseNextQuestion } from "@/lib/assessment/jev";
-import type { ChatResponse } from "@/lib/assessment/types";
+import { issueStepReceipt } from "@/lib/assessment/provenance";
+import type { Answer, ChatResponse, ProviderRun } from "@/lib/assessment/types";
 
 const MAX_BODY_BYTES = 48_000;
 const requests = new Map<string, { count: number; reset: number }>();
@@ -45,25 +46,29 @@ export async function POST(request: Request) {
   entry.count++;
   requests.set(key, entry);
 
-  let answers;
+  let answers: Answer[];
+  let submissionKey: unknown;
   try {
     const body = await readBody(request);
     if (!body || typeof body !== "object" || !("consent" in body) || body.consent !== true || !("answers" in body)) throw new Error("Please acknowledge the demo and data-use information before starting.");
     if (process.env.TYPESAFE_API_KEY?.trim() && (!("providerConsent" in body) || body.providerConsent !== true)) throw new Error("Jev is now enabled. Reload the page and acknowledge TypeSafe AI data use before continuing.");
     answers = validateAnswers(body.answers);
+    if ("submissionKey" in body) submissionKey = body.submissionKey;
   } catch (error) {
     return Response.json({ error: error instanceof Error ? error.message : "Invalid assessment." }, { status: 400, headers });
   }
   const mode = process.env.TYPESAFE_API_KEY?.trim() ? "guided" : "demo";
   const progress = (values: typeof answers) => ({ answered: values.length, total: 14 + values.filter(a => /^(safety_|urgent_)/.test(a.questionId)).length });
   const common = { summary: summarize(answers), progress: progress(answers) };
+  const respond = (data: ChatResponse, provider?: ProviderRun) =>
+    Response.json({ ...data, stepReceipt: issueStepReceipt(submissionKey, answers, data, provider) }, { headers });
   const latest = answers.at(-1);
   const latestQuestion = latest ? getQuestion(latest.questionId, answers) : undefined;
   const result = assess(answers);
   const candidates = nextQuestions(answers);
   // Safety always precedes conversation interpretation and never waits for AI.
-  if (result && (result.kind === "emergency" || result.kind === "urgent")) return Response.json({ ...common, mode, result } satisfies ChatResponse, { headers });
-  if (/^(safety_|urgent_)/.test(candidates[0]?.id ?? "") && !result) return Response.json({ ...common, mode, question: candidates[0] } satisfies ChatResponse, { headers });
+  if (result && (result.kind === "emergency" || result.kind === "urgent")) return respond({ ...common, mode, result });
+  if (/^(safety_|urgent_)/.test(candidates[0]?.id ?? "") && !result) return respond({ ...common, mode, question: candidates[0] });
   const retry = (reply: string, responseMode: ChatResponse["mode"], notice?: string) => {
     const accepted = answers.slice(0, -1);
     return Response.json({ mode: responseMode, reply, notice, retryAnswer: true, question: latestQuestion, summary: summarize(accepted), progress: progress(accepted) } satisfies ChatResponse, { headers });
@@ -71,10 +76,10 @@ export async function POST(request: Request) {
   if (latestQuestion?.kind === "text" && latest && !/[\p{L}\p{N}]/u.test(latest.value)) return retry("Please add a few words about this question. If you don't know, you can say ‘not sure’.", mode);
   // A final text answer still needs conversation handling (for example, a request
   // to explain the question). The candidate is only a placeholder if intake ends.
-  if (result && latestQuestion?.kind !== "text") return Response.json({ ...common, mode, result } satisfies ChatResponse, { headers });
+  if (result && latestQuestion?.kind !== "text") return respond({ ...common, mode, result });
   const decision = await chooseNextQuestion({ answers, latestQuestion }, candidates.length ? candidates : [latestQuestion!]);
   if (decision.retryAnswer && latestQuestion?.kind === "text") return retry(decision.reply ?? "Could you answer this question in your own words? ‘Not sure’ is okay.", decision.mode, decision.notice);
-  if (result) return Response.json({ ...common, mode: decision.mode, reply: decision.reply, notice: decision.notice, result } satisfies ChatResponse, { headers });
+  if (result) return respond({ ...common, mode: decision.mode, reply: decision.reply, notice: decision.notice, result }, decision.provider);
   const question = candidates.find(q => q.id === decision.questionId) ?? candidates[0];
-  return Response.json({ ...common, mode: decision.mode, notice: decision.notice, reply: decision.reply, question } satisfies ChatResponse, { headers });
+  return respond({ ...common, mode: decision.mode, notice: decision.notice, reply: decision.reply, question }, decision.provider);
 }

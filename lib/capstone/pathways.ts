@@ -22,6 +22,7 @@ const PRACTICE: Source = {
   id: "ocp-minor-ailments", title: "Ontario College of Pharmacists · Minor ailments prescribing",
   version: "reviewed 2026-11-27", url: "https://ocpinfo.com/pharmacy-professionals/expanded-scope-of-practice/minor-ailments/",
 };
+export const PATHWAY_RULE_VERSION = "assessment-2026-11-27.1";
 export const PATHWAYS = {
   rhinitis: {
     name: "Allergic rhinitis", ingredient: "Cetirizine",
@@ -59,7 +60,7 @@ export function evaluatePathway(input: PathwayInput): PathwayResult {
   const pathway = input.condition === "rhinitis" || input.condition === "cold_sores" ? PATHWAYS[input.condition] : undefined;
   const sources = [PRACTICE, ...(pathway ? [pathway.source] : [])];
   function result(status: PathwayStatus, reason: string, options: string[] = []): PathwayResult {
-    return { status, reason, options, sources: options.length ? [...sources, SCHEDULE] : sources, ruleVersion: "assessment-2026-11-27.1" };
+    return { status, reason, options, sources: options.length ? [...sources, SCHEDULE] : sources, ruleVersion: PATHWAY_RULE_VERSION };
   }
   if (input.warning === "yes") return result("referral", "A warning was recorded. Arrange assessment by an appropriate clinician and determine urgency.");
   if (input.adult === "no" || input.ontario === "no" || input.condition === "other") {

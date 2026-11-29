@@ -1,6 +1,7 @@
 export type ReviewKind = "assessment" | "prescription";
 export type Decision = {
-  action: "request clarification" | "refer" | "finish simulated review";
+  action: "request clarification" | "refer" | "finish simulated review" | "no prescription" | "create simulated prescription draft";
+  draftId?: string;
   rationale: string;
   followUp: string;
   reviewer: string;
@@ -28,5 +29,16 @@ export type ReviewRecord = {
   version: number;
   revisions: Revision[];
   sourceCaseId?: string;
+  sourceAssessment?: { id: string; revision: number; ingredient: string; sources: Check["sources"] };
 };
+export function decisionActions(kind: ReviewKind, check: Check, linkedDraft = false): Decision["action"][] {
+  const actions: Decision["action"][] = ["request clarification", "refer"];
+  if (check.status === "incomplete") return actions;
+  if (kind === "assessment") {
+    actions.push("no prescription");
+    if (check.status === "options") actions.push("create simulated prescription draft");
+  }
+  if (!linkedDraft || check.status === "review") actions.push("finish simulated review");
+  return actions;
+}
 export type ReviewListItem = { id: string; kind: ReviewKind; version: number; updated: string };

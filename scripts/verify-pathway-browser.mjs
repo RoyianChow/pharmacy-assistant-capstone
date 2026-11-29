@@ -96,6 +96,14 @@ async function verifyHandoff(patient, answers, summary) {
     await reviewer.getByRole("tab", { name: /Assessment answers/ }).click();
     const caseAnswers = await reviewer.locator(".ph-answer-section dd").allTextContents();
     assert.deepEqual(caseAnswers.sort(), summary.map(item => item.value).sort());
+    const savedCase = await (await reviewer.request.get(new URL("/api/pharmacy/cases/" + receipt.id, base).href)).json();
+    assert.deepEqual(Object.fromEntries(savedCase.case.answers.map(a => [a.questionId, a.value])), answers);
+    const audit = savedCase.case.intakeProvenance;
+    const expected = summary.map(item => item.questionId).concat("result/" + savedCase.case.result.kind);
+    assert.deepEqual(audit.verifiedSteps.map(step => step.output), expected);
+    assert.ok(audit.verifiedSteps.every(step => step.mode === "demo" && !step.provider));
+    await reviewer.getByText("Intake processing history", { exact: true }).click();
+    assert.ok(await reviewer.getByText(new RegExp("Verified " + expected.length + " of " + expected.length)).isVisible());
     await reviewer.getByRole("tab", { name: /Review & history/ }).click();
     await reviewer.getByRole("link", { name: "Open pathway worksheet for this intake" }).click();
     const fields = reviewer.getByRole("region", { name: "Staff assessment observations" }).getByRole("combobox");
@@ -133,14 +141,24 @@ async function verifyHandoff(patient, answers, summary) {
     assert.equal(revisions[1].check.status, "referral");
     assert.ok(!revisions[1].decision);
     return { submitted: true, patientFieldsMatched: true, originalAnswersMatched: Object.keys(answers).length,
+      verifiedIntakeSteps: audit.verifiedSteps.length, screeningVersion: audit.screeningVersion, referenceVersion: audit.referenceVersion,
       sourceIntakeLinked: true, savedDecisionReloaded: true, warningEditRequiredFreshCheck: true, revisions: 2 };
   } finally {
     try {
       if (reviewId) await deleteOwnWorksheet(reviewer, reviewId);
       if (receipt && submissionKey) {
-        const deleted = db.prepare("DELETE FROM pharmacy_cases WHERE id=? AND reference=? AND submission_key=? AND display_name=?")
-          .run(receipt.id, receipt.reference, submissionKey, fictionalName);
-        assert.equal(deleted.changes, 1, "Only the test-created fictional patient row is eligible for cleanup.");
+        assert.ok(db.prepare("SELECT 1 FROM pharmacy_cases WHERE id=? AND reference=? AND submission_key=? AND display_name=?")
+          .get(receipt.id, receipt.reference, submissionKey, fictionalName));
+        reviewer ??= await browser.newPage({ viewport: staffViewport });
+        await reviewer.goto(new URL("/pharmacy?case=" + receipt.id, base).href);
+        await reviewer.getByRole("heading", { name: fictionalName, exact: true }).waitFor();
+        await reviewer.getByRole("tab", { name: /Review & history/ }).click();
+        reviewer.once("dialog", dialog => dialog.type() === "confirm" && dialog.message().includes(receipt.reference)
+          ? dialog.accept() : dialog.dismiss());
+        await pairedResponse(reviewer, "DELETE", "/api/pharmacy/cases/" + receipt.id,
+          () => reviewer.getByRole("button", { name: "Delete fictional intake" }).click());
+        const gone = await reviewer.request.get(new URL("/api/pharmacy/cases/" + receipt.id, base).href);
+        assert.equal(gone.status(), 404, "Staff deletion removes this fictional intake.");
       }
     } finally {
       await reviewer?.close();
@@ -182,7 +200,17 @@ async function patientIntake() {
         await control.focus();
         reply = await turn(() => page.keyboard.press("Enter"));
       } else {
-        const control = page.getByLabel("Your answer", { exact: true });
+        const control = page.locator("#assessment-answer");
+        if (id === "symptoms") {
+          await control.fill("???");
+          const retry = await turn(() => control.press("Enter"));
+          assert.equal(retry.retryAnswer, true);
+          assert.equal(retry.question.id, id);
+          await control.fill("Sneezing in the garden before correcting this answer");
+          await turn(() => control.press("Enter"));
+          await page.getByRole("button", { name: "Change my previous answer" }).click();
+          assert.equal(await control.inputValue(), "Sneezing in the garden before correcting this answer");
+        }
         await control.fill(answers[id]);
         reply = await turn(() => control.press("Enter"));
       }
@@ -195,7 +223,7 @@ async function patientIntake() {
     await checkWidth(page);
     const source = await openSource(page, page.locator(".assessment-sources a").first());
     const handoff = process.env.QA_SQLITE_PATH ? await verifyHandoff(page, answers, reply.summary) : { submitted: false };
-    return { viewport: mobileViewport, questionsAnswered: completed.length, engineMode: reply.mode, outcome: reply.result.kind, reachedSource: source, horizontalOverflow: false, consentAndStartKeyboard: true, handoff };
+    return { viewport: mobileViewport, questionsAnswered: completed.length, engineMode: reply.mode, outcome: reply.result.kind, reachedSource: source, horizontalOverflow: false, consentAndStartKeyboard: true, clarifiedAndCorrectedAnswer: true, handoff };
   } finally {
     await context.close();
   }
@@ -268,6 +296,7 @@ try {
   const middle = sorted.length / 2;
   const report = {
     at: new Date().toISOString(), commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+    sourceChangesAtRun: Boolean(execFileSync("git", ["status", "--porcelain", "--", "app", "lib", "scripts"], { encoding: "utf8" }).trim()),
     browser: browser.version(), patient, staff: {
       method: "One headless Chromium session against the local Next.js demo. Each sequential run starts with navigation to an empty staff worksheet and ends when its server-checked result appears. Includes UI entry, submission, local storage and rendering. Excludes human think time, source navigation and worksheet deletion. These timings measure automation, not participant usability.",
       count: runs, within20Seconds: sorted.filter(ms => ms <= 20_000).length,

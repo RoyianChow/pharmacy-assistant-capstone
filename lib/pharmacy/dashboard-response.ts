@@ -1,4 +1,4 @@
-import type { Answer, AssessmentResult, SummaryItem } from "../assessment/types";
+import type { Answer, AssessmentResult, IntakeProvenance, IntakeStep, ProviderRun, SummaryItem } from "../assessment/types";
 import type { CaseListItem, DashboardResponse, PatientDetails, PharmacyCase, ReviewEvent } from "./types";
 import { DashboardRequestError } from "./dashboard-request";
 
@@ -69,10 +69,30 @@ function isReviewEvent(value: unknown): value is ReviewEvent {
     isText(value.notes) && isDate(value.createdAt);
 }
 
+function isProviderRun(value: unknown): value is ProviderRun {
+  return isRecord(value) && isNonemptyText(value.requestedModel) && isNonemptyText(value.promptVersion) &&
+    [value.returnedModel, value.questionChoice, value.intentChoice].every(v => v === undefined || isNonemptyText(v));
+}
+
+function isIntakeStep(value: unknown): value is IntakeStep {
+  return isRecord(value) && isCount(value.index) && isNonemptyText(value.output) && isDate(value.at) &&
+    isNonemptyText(value.intakeVersion) && ["demo", "guided", "jev", "fallback"].some(mode => mode === value.mode) &&
+    (value.provider === undefined || isProviderRun(value.provider));
+}
+
+function isProvenance(value: unknown, answers: Answer[], result: AssessmentResult): value is IntakeProvenance {
+  if (!isRecord(value) || !isNonemptyText(value.screeningVersion) || !isNonemptyText(value.referenceVersion) ||
+      value.expectedSteps !== answers.length + 1 || !isArrayOf(value.verifiedSteps, isIntakeStep)) return false;
+  return value.verifiedSteps.every((step, i, steps) => step.index <= answers.length &&
+    (i === 0 || step.index > steps[i - 1].index) &&
+    step.output === (step.index === answers.length ? "result/" + result.kind : answers[step.index].questionId));
+}
+
 function isCase(value: unknown): value is PharmacyCase {
   return isRecord(value) &&
     isArrayOf(value.answers, isAnswer) && isArrayOf(value.summary, isSummaryItem) &&
     isResult(value.result) && isText(value.reviewerName) && isText(value.reviewNotes) &&
+    (value.intakeProvenance === undefined || isProvenance(value.intakeProvenance, value.answers, value.result)) &&
     isArrayOf(value.reviewHistory, isReviewEvent) && isCaseListItem(value);
 }
 

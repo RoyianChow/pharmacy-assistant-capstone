@@ -3,7 +3,7 @@ import { getStaffAccess, requireStaffApi } from "@/lib/auth/staff";
 import { checkOrigin, errorResponse, privateHeaders, readJson } from "@/lib/pharmacy/http";
 import { PharmacyError } from "@/lib/pharmacy/validation";
 import { getPharmacyStore } from "@/lib/pharmacy/store";
-import { isObject, updateWorksheet, validId } from "@/lib/capstone/review";
+import { isObject, prescriptionDraftFor, requireCurrentDraftSource, updateWorksheet, validId } from "@/lib/capstone/review";
 
 export async function GET(request: Request) {
   await connection();
@@ -41,7 +41,19 @@ export async function POST(request: Request) {
       access.status === "authorized" ? access.user.email : null,
     );
     if (!current && record.sourceCaseId) await store.get(record.sourceCaseId);
-    if (!(await store.saveWorksheet(record, current?.version ?? 0)))
+    const previous = current?.version ?? 0;
+    let saved: boolean;
+    if (body.operation === "decision" && body.action === "create simulated prescription draft") {
+      saved = await store.saveWorksheetWithDraft(record, previous, prescriptionDraftFor(record));
+    } else if (record.sourceAssessment && body.operation === "decision" && body.action === "finish simulated review") {
+      const parent = await store.readWorksheet(record.sourceAssessment.id);
+      if (!parent) throw new PharmacyError("The source assessment is unavailable.", 409);
+      requireCurrentDraftSource(record, parent);
+      saved = await store.saveDraftDecision(record, previous, parent);
+    } else {
+      saved = await store.saveWorksheet(record, previous);
+    }
+    if (!saved)
       throw new PharmacyError(
         "Another reviewer updated this worksheet. Reopen it to see their changes.",
         409,
@@ -66,7 +78,7 @@ export async function DELETE(request: Request) {
       throw new PharmacyError("Invalid worksheet request.");
     const store = await getPharmacyStore();
     if (!(await store.deleteWorksheet(body.id, body.version)))
-      throw new PharmacyError("The worksheet changed or was already removed.", 409);
+      throw new PharmacyError("This worksheet changed, was removed, or still has a linked prescription draft. Remove its draft first, then reopen the assessment.", 409);
     return Response.json({ deleted: true }, { headers: privateHeaders });
   } catch (error) {
     return errorResponse(error);

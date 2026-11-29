@@ -9,7 +9,7 @@ import type { ValidReview, ValidSubmission } from "./validation";
 import type { PostgresPharmacyStore } from "./postgres-store";
 import type { CaseFilters, CaseListItem, CaseStatus, DashboardResponse, PharmacyCase, ReviewEvent, SubmissionReceipt } from "./types";
 
-type Snapshot = Pick<PharmacyCase, "patient" | "answers" | "summary" | "result" | "concern">;
+type Snapshot = Pick<PharmacyCase, "patient" | "answers" | "summary" | "result" | "concern" | "intakeProvenance">;
 type CaseRow = {
   id: string; reference: string; snapshot_json: string; status: CaseStatus;
   created_at: string; updated_at: string; version: number;
@@ -57,6 +57,7 @@ export class PharmacyStore {
         reviewer_name TEXT NOT NULL DEFAULT ''
       );
       CREATE INDEX IF NOT EXISTS pharmacy_cases_status_created ON pharmacy_cases(status, created_at DESC);
+      CREATE TABLE IF NOT EXISTS deleted_submission_keys (submission_key TEXT PRIMARY KEY);
       CREATE TABLE IF NOT EXISTS pharmacy_review_events (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         case_id TEXT NOT NULL REFERENCES pharmacy_cases(id),
@@ -84,14 +85,45 @@ export class PharmacyStore {
   saveWorksheet(record: ReviewRecord, previous: number) {
     const now = new Date().toISOString();
     const body = JSON.stringify(record);
+    if (previous === 0 && record.sourceCaseId) {
+      const result = this.db.prepare(`
+        INSERT INTO capstone_worksheets(id,kind,version,updated,body)
+        SELECT ?,?,?,?,? FROM pharmacy_cases WHERE id = ? ON CONFLICT DO NOTHING
+      `).run(record.id, record.kind, record.version, now, body, record.sourceCaseId);
+      if (!result.changes && !this.db.prepare("SELECT 1 FROM pharmacy_cases WHERE id=?").get(record.sourceCaseId)) {
+        throw new PharmacyError("The linked assessment was removed. Refresh the dashboard.", 404);
+      }
+      return result.changes === 1;
+    }
     const result = previous === 0
       ? this.db.prepare("INSERT INTO capstone_worksheets(id,kind,version,updated,body) VALUES (?,?,?,?,?) ON CONFLICT DO NOTHING").run(record.id, record.kind, record.version, now, body)
       : this.db.prepare("UPDATE capstone_worksheets SET version=?,updated=?,body=? WHERE id=? AND kind=? AND version=?").run(record.version, now, body, record.id, record.kind, previous);
     return result.changes === 1;
   }
 
+  saveWorksheetWithDraft(parent: ReviewRecord, previous: number, draft: ReviewRecord) {
+    this.db.exec("BEGIN IMMEDIATE");
+    try {
+      if (!this.saveWorksheet(parent, previous)) {
+        this.db.exec("ROLLBACK");
+        return false;
+      }
+      if (!this.saveWorksheet(draft, 0)) throw new PharmacyError("Could not create the linked draft. Reopen the assessment.", 409);
+      this.db.exec("COMMIT");
+      return true;
+    } catch (error) { this.db.exec("ROLLBACK"); throw error; }
+  }
+
+  saveDraftDecision(record: ReviewRecord, previous: number, parent: ReviewRecord) {
+    return this.db.prepare(`UPDATE capstone_worksheets SET version=?,updated=?,body=? WHERE id=? AND version=?
+      AND EXISTS (SELECT 1 FROM capstone_worksheets WHERE id=? AND version=?)`).run(
+      record.version, new Date().toISOString(), JSON.stringify(record), record.id, previous, parent.id, parent.version,
+    ).changes === 1;
+  }
+
   deleteWorksheet(id: string, version: number) {
-    return this.db.prepare("DELETE FROM capstone_worksheets WHERE id=? AND version=?").run(id, version).changes === 1;
+    return this.db.prepare(`DELETE FROM capstone_worksheets WHERE id=? AND version=? AND NOT EXISTS
+      (SELECT 1 FROM capstone_worksheets child WHERE json_extract(child.body,'$.sourceAssessment.id')=?)`).run(id, version, id).changes === 1;
   }
 
   submit(input: ValidSubmission): { receipt: SubmissionReceipt; created: boolean } {
@@ -99,6 +131,9 @@ export class PharmacyStore {
     const fingerprint = createHash("sha256").update(JSON.stringify({ patient: input.patient, answers: input.answers, consentToShare: true })).digest("hex");
     this.db.exec("BEGIN IMMEDIATE");
     try {
+      if (this.db.prepare("SELECT 1 FROM deleted_submission_keys WHERE submission_key=?").get(input.submissionKey)) {
+        throw new PharmacyError("This submission was deleted. Start a new assessment to send another case.", 410);
+      }
       const existing = this.db.prepare("SELECT * FROM pharmacy_cases WHERE submission_key = ?").get(input.submissionKey) as CaseRow | undefined;
       if (existing) {
         if (existing.fingerprint !== fingerprint) throw new PharmacyError("This submission key was already used for different details. Start a new submission.", 409);
@@ -113,11 +148,29 @@ export class PharmacyStore {
         reference = `MA-${id.replaceAll("-", "").slice(0, 12).toUpperCase()}`;
       }
       const createdAt = new Date().toISOString();
-      const snapshot: Snapshot = { patient: input.patient, answers: input.answers, summary: input.summary, result: input.result, concern: input.concern };
+      const snapshot: Snapshot = { patient: input.patient, answers: input.answers, summary: input.summary, result: input.result, concern: input.concern, intakeProvenance: input.intakeProvenance };
       this.db.prepare(`INSERT INTO pharmacy_cases (id, reference, submission_key, fingerprint, snapshot_json, display_name, concern, status, consent_to_share, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'new', 1, ?, ?)`).run(id, reference, input.submissionKey, fingerprint, JSON.stringify(snapshot), input.patient.displayName, input.concern, createdAt, createdAt);
       this.db.exec("COMMIT");
       return { receipt: { id, reference, createdAt, status: "new" }, created: true };
     } catch (error) { this.db.exec("ROLLBACK"); throw error; }
+  }
+
+  deleteCase(id: string, version: number) {
+    this.db.exec("BEGIN IMMEDIATE");
+    try {
+      const row = this.db.prepare("SELECT submission_key,version FROM pharmacy_cases WHERE id=?").get(id);
+      if (!row) throw new PharmacyError("Assessment not found.", 404);
+      if (row.version !== version) throw new PharmacyError("This assessment changed. Reload the case before deleting it.", 409);
+      const linked = this.db.prepare("SELECT id,kind FROM capstone_worksheets WHERE json_extract(body,'$.sourceCaseId')=? ORDER BY kind DESC LIMIT 1").get(id);
+      if (linked) throw new PharmacyError("Remove the linked worksheet before deleting this intake.", 409, `worksheet/${linked.kind}/${linked.id}`);
+      this.db.prepare("INSERT INTO deleted_submission_keys(submission_key) VALUES (?)").run(row.submission_key);
+      this.db.prepare("DELETE FROM pharmacy_review_events WHERE case_id=?").run(id);
+      this.db.prepare("DELETE FROM pharmacy_cases WHERE id=?").run(id);
+      this.db.exec("COMMIT");
+    } catch (error) {
+      this.db.exec("ROLLBACK");
+      throw error;
+    }
   }
 
   list(filters: CaseFilters): DashboardResponse {

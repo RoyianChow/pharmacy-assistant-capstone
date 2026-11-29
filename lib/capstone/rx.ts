@@ -2,7 +2,7 @@ export const RX_KEYS = ["medicine", "strength", "dose", "route", "frequency", "q
 type Field = typeof RX_KEYS[number];
 export type RxFields = Record<Field, string>;
 export type RxInput = { original: string; fields: RxFields; allergies: string[]; medications: string[] };
-export const RX_RULE_VERSION = "typed-rx-2026-11-27.3";
+export const RX_RULE_VERSION = "typed-rx-2026-11-29.4";
 export const RX_SOURCE_DATE = "2026-11-27";
 export const EMPTY_RX: RxFields = { medicine: "", strength: "", dose: "", route: "", frequency: "", quantity: "" };
 const CLARITIN_LABEL = "https://www.claritin.ca/products/claritin/24-hour-tablets";
@@ -32,6 +32,11 @@ const routeText = "by mouth|oral(?:ly)?|topical(?:ly)?";
 const frequencyText = String.raw`(?:once|twice|(?:three|four|five|six) times) (?:daily|a day|per day)|daily|every \d+ hours?`;
 const explicitDirections = new RegExp(
   String.raw`^(?:sig:\s*)?(?:take|apply)\s+(${doseText})(?:\s+(${routeText}))?\s+(${frequencyText})\.?$`, "i",
+);
+
+const lipDirections = new RegExp(
+  String.raw`^(?:sig:\s*)?apply\s+(${doseText})\s+(topical(?:ly)?)\s+(?:to|on)\s+(?:the\s+)?(?:lip border|(?:upper |lower )?lip|lips)\s+(${frequencyText})\.?$`,
+  "i",
 );
 
 const labels: Record<string, Field> = {
@@ -66,12 +71,14 @@ export function extractRx(text: string): RxFields {
       continue;
     }
     // Recognize a standalone medicine/strength line and simple directions.
-    const header = /^(?:Rx:\s*)?([a-z][a-z -]*?)\s+(\d+(?:\.\d+)?\s*(?:mg|mcg|%))(?:\s+(?:tablets?|cream))?\.?$/i.exec(line);
-    if (header) {
+    const header = /^(?:Rx:\s*)?([a-z0-9][a-z0-9 -]*?)\s+(\d+(?:\.\d+)?\s*(?:mg|mcg|%))(?:\s+(?:tablets?|cream))?\.?$/i.exec(line);
+    // Numbers belong to the medicine name only when the full name is a known alias.
+    // For example, two different strengths on one header need explicit clarification.
+    if (header && (!/\d/.test(header[1]) || RX_PRODUCTS.some(product => product.aliases.includes(normalized(header[1]))))) {
       put("medicine", header[1]); put("strength", header[2]);
       continue;
     }
-    const directions = explicitDirections.exec(line);
+    const directions = explicitDirections.exec(line) ?? lipDirections.exec(line);
     if (directions) {
       put("dose", directions[1]);
       if (directions[2]) put("route", directions[2]);
@@ -102,7 +109,7 @@ function normalized(value: string) {
 function strengthValue(value: string) {
   return normalized(value).replace(/\s+/g, "").replace(/(\d)\.0+(?=[a-z%])/, "$1").replace(/\/(?:tab(?:let)?)$/, "").replace(/%w\/w$/, "%");
 }
-function matchProduct(name: string) {
+export function matchProduct(name: string) {
   const entry = normalized(name);
   for (const product of RX_PRODUCTS) {
     for (const alias of product.aliases) {

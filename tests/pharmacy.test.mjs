@@ -19,7 +19,8 @@ function compile(path, replacements = {}) {
 const questions = compile("../lib/assessment/questions.ts");
 const engine = compile("../lib/assessment/engine.ts", { "./questions": questions });
 const types = compile("../lib/pharmacy/types.ts");
-const validation = compile("../lib/pharmacy/validation.ts", { "../assessment/engine": engine, "./types": types });
+const provenance = compile("../lib/assessment/provenance.ts");
+const validation = compile("../lib/pharmacy/validation.ts", { "../assessment/engine": engine, "../assessment/provenance": provenance, "./types": types });
 const postgresStub = moduleUrl(`export class PostgresPharmacyStore {
   constructor(connectionString) { this.connectionString = connectionString; }
   async close() {}
@@ -38,6 +39,10 @@ const { PharmacyStore, getPharmacyStore } = await import(storeUrl);
 const { PostgresPharmacyStore: FakePostgresStore } = await import(postgresStub);
 const { errorResponse } = await import(http);
 const { validateSubmission } = await import(validation);
+const { issueStepReceipt } = await import(provenance);
+const { parseCaseResponse } = await import(compile("../lib/pharmacy/dashboard-response.ts", {
+  "./dashboard-request": compile("../lib/pharmacy/dashboard-request.ts"),
+}));
 const { assess, nextQuestions } = await import(engine);
 const environmentKeys = ["PHARMACY_DATABASE_PATH", "DATABASE_URL", "NEON_DB", "POSTGRES_URL", "VERCEL"];
 let originalEnvironment;
@@ -93,6 +98,40 @@ function privateResponse(response) {
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
 }
 
+test("a submitted case preserves authenticated steps for its own answers, including the deterministic final screen", async () => {
+  const body = submission();
+  const outcome = assess(body.answers);
+  body.stepReceipts = body.answers.map((answer, i) => issueStepReceipt(body.submissionKey, body.answers.slice(0, i), {
+    mode: "guided", question: { id: answer.questionId },
+  }));
+  body.stepReceipts.push(issueStepReceipt(body.submissionKey, body.answers, { mode: "demo", result: outcome }));
+  const receipt = await create(body);
+  const { case: saved } = await (await detail.GET(request(undefined, { method: "GET" }), context(receipt.id))).json();
+  const audit = saved.intakeProvenance;
+  assert.deepEqual(parseCaseResponse({case:saved}).case.intakeProvenance, audit);
+  assert.doesNotThrow(() => parseCaseResponse({case:{ ...saved, intakeProvenance:undefined }}));
+  for (const malformed of [null, { ...audit, verifiedSteps:"unknown" }, { ...audit, verifiedSteps:[{ ...audit.verifiedSteps[0], at:"unknown" }] }]) {
+    assert.throws(() => parseCaseResponse({case:{ ...saved, intakeProvenance:malformed }}), /unexpected information/);
+  }
+  assert.equal(audit.expectedSteps, body.answers.length + 1);
+  assert.deepEqual(audit.verifiedSteps.map(step => step.output), [...body.answers.map(a => a.questionId), "result/" + outcome.kind]);
+  assert.ok(audit.screeningVersion && audit.referenceVersion);
+  assert.ok(audit.verifiedSteps.every(step => !step.provider));
+  assert.equal(JSON.stringify(audit).includes(body.answers.find(a => a.questionId === "symptoms").value), false);
+  // Older clients, unrelated receipts, and modified answers cannot fabricate a recorded run.
+  assert.equal(validateSubmission({ ...body, submissionKey: randomUUID() }).intakeProvenance.verifiedSteps.length, 0);
+  assert.equal(validateSubmission({ ...body, stepReceipts: undefined }).intakeProvenance.verifiedSteps.length, 0);
+  const edit = body.answers.findIndex(a => a.questionId === "symptoms");
+  const edited = body.answers.map((a, i) => i === edit ? { ...a, value: "Different fictional description" } : a);
+  assert.equal(validateSubmission({ ...body, answers: edited }).intakeProvenance.verifiedSteps.length, edit + 1);
+  const partial = body.stepReceipts.map((r,i) => i === 1 ? "unverified" : r);
+  assert.equal(validateSubmission({ ...body, stepReceipts: partial }).intakeProvenance.verifiedSteps.length, audit.expectedSteps - 1);
+  const repeated = await routes.POST(request({ ...body, stepReceipts: [] }));
+  assert.equal(repeated.status, 200);
+  const reopened = await (await detail.GET(request(undefined, { method: "GET" }), context(receipt.id))).json();
+  assert.deepEqual(reopened.case.intakeProvenance, audit);
+});
+
 test("store import is lazy and a submitted case survives closing and reopening SQLite", () => {
   const path = process.env.PHARMACY_DATABASE_PATH;
   assert.equal(existsSync(path), false);
@@ -109,6 +148,37 @@ test("store import is lazy and a submitted case survives closing and reopening S
     assert.deepEqual(loaded.reviewHistory, []);
     assert.equal(store.list({ q: "" }).total, 1);
   } finally { store.close(); }
+});
+
+test("staff removal checks the case version, protects linked worksheets and rejects a deleted intake retry", async () => {
+  const body = submission();
+  const saved = await create(body);
+  const other = await create();
+  const store = await getPharmacyStore();
+  const remove = (version, headers) => detail.DELETE(request({version}, {method: "DELETE", headers}), context(saved.id));
+  globalThis.__pharmacyTestStaffDenied = true;
+  assert.equal((await remove(1)).status, 401);
+  delete globalThis.__pharmacyTestStaffDenied;
+  assert.equal((await remove(1, {Origin: "https://elsewhere.example"})).status, 403);
+  assert.equal((await remove(0)).status, 400);
+  await store.review(saved.id, review());
+  assert.equal((await remove(1)).status, 409);
+  const sheet = {id: randomUUID(), kind:"assessment", version:1, sourceCaseId:saved.id, revisions:[]};
+  assert.ok(store.saveWorksheet(sheet,0));
+  const blocked = await remove(2);
+  assert.equal(blocked.status, 409);
+  assert.equal(blocked.headers.get("X-Linked-Worksheet"), "worksheet/assessment/" + sheet.id);
+  assert.equal(store.get(saved.id).reviewHistory.length, 1);
+  assert.ok(store.deleteWorksheet(sheet.id, 1));
+  const response = await remove(2);
+  privateResponse(response);
+  assert.deepEqual(await response.json(), {deleted:true});
+  assert.equal((await remove(2)).status, 404);
+  assert.throws(() => store.get(saved.id), /not found/);
+  assert.throws(() => store.saveWorksheet(sheet,0), /removed/);
+  assert.equal((await routes.POST(request(body))).status, 410);
+  assert.equal(store.get(other.id).id, other.id);
+  assert.equal(store.list({q:""}).total, 1);
 });
 
 test("async storage factory selects and reuses SQLite only outside Vercel without hosted configuration", async () => {

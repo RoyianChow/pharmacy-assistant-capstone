@@ -99,6 +99,7 @@ test("successful request keeps credentials server-side and uses the official typ
   assert.deepEqual(await chooseNextQuestion(state, candidates), {
     questionId: "history",
     mode: "jev",
+    provider: { requestedModel: "jev-1.14.0", returnedModel: "jev-1.13.0", promptVersion: "jev-intake-2026-11-29.1", questionChoice: "history" },
   });
 });
 
@@ -221,6 +222,8 @@ test("relevant replies are accepted and raw model text is never displayed", asyn
   const selected = await chooseNextQuestion(textState, candidates);
   assert.equal(selected.retryAnswer, false);
   assert.equal(selected.reply.includes("50 mg"), false);
+  assert.equal(selected.provider.intentChoice, "answered");
+  assert.ok(!JSON.stringify(selected.provider).includes("50 mg"));
 });
 
 test("uncertain intent never traps the person in a repeated question", async (t) => {
@@ -285,6 +288,7 @@ test("provider HTTP errors and invalid JSON fall back without exposing upstream 
     const result = await chooseNextQuestion(state, candidates);
     assert.equal(result.mode, "fallback");
     assert.equal(result.questionId, "duration");
+    assert.deepEqual(result.provider, { requestedModel: "jev-1.13.0", promptVersion: "jev-intake-2026-11-29.1" });
     assert.equal(JSON.stringify(result).includes("synthetic-upstream-secret"), false);
     assert.equal(JSON.stringify(result).includes("synthetic-test-key"), false);
   }

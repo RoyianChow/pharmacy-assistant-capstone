@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { Check, Decision, ReviewKind, ReviewRecord } from "@/lib/capstone/review-types";
+import { decisionActions } from "@/lib/capstone/review-types";
+import { PATHWAY_RULE_VERSION } from "@/lib/capstone/pathways";
+import { RX_RULE_VERSION } from "@/lib/capstone/rx";
 import "./capstone-review.css";
 
 const endpoint = "/api/pharmacy/worksheets";
@@ -11,7 +14,7 @@ type Props = {
   kind: ReviewKind;
   input: unknown;
   enabled?: boolean;
-  onRestore: (input: unknown) => void;
+  onRestore: (input: unknown, record: ReviewRecord) => void;
   sourceCaseId?: string;
 };
 function canonical(value: unknown): string {
@@ -78,7 +81,7 @@ export default function ReviewPanel({ kind, input, enabled = true, onRestore, so
           if (data.kind !== kind || !data.revisions.length)
             throw new Error("This link belongs to a different worksheet.");
           if (!controller.signal.aborted) {
-            restore.current(data.revisions[data.revisions.length - 1].input);
+            restore.current(data.revisions[data.revisions.length - 1].input, data);
             setRecord(data);
           }
         }
@@ -97,7 +100,8 @@ export default function ReviewPanel({ kind, input, enabled = true, onRestore, so
 
   const latest = record?.revisions.at(-1);
   const changed = !latest || canonical(input) !== canonical(latest.input);
-  const checked = enabled && !changed && !!latest?.check;
+  const outdated = !!latest?.check && latest.check.version !== (kind === "assessment" ? PATHWAY_RULE_VERSION : RX_RULE_VERSION);
+  const checked = enabled && !changed && !outdated && !!latest?.check;
   async function save(operation: "edit" | "check" | "decision" | "delete") {
     if (busy || loadFailed) return;
     if (
@@ -131,6 +135,11 @@ export default function ReviewPanel({ kind, input, enabled = true, onRestore, so
         return;
       }
       setRecord(data);
+      const draftId = data.revisions.at(-1)?.decision?.draftId;
+      if (operation === "decision" && decision === "create simulated prescription draft" && draftId) {
+        router.push("/prescriptions?review=" + encodeURIComponent(draftId) + "#typed-prescription");
+        return;
+      }
       const url = new URL(location.href);
       url.searchParams.set("review", id.current);
       url.searchParams.delete("case");
@@ -152,6 +161,13 @@ export default function ReviewPanel({ kind, input, enabled = true, onRestore, so
   return (
     <section className="cap-review" aria-label="Versioned pharmacist review">
       <h3>Pharmacist decision record</h3>
+      {record?.sourceAssessment && (
+        <p>Simulated prescription draft for {record.sourceAssessment.ingredient}. Confirm the directions and patient profile, then run verification.
+          {" "}<Link href={"/pharmacy/pathways?review=" + encodeURIComponent(record.sourceAssessment.id) + "#revision-" + record.sourceAssessment.revision}>
+            Source assessment · revision {record.sourceAssessment.revision}
+          </Link>
+        </p>
+      )}
       {record?.sourceCaseId && (
         <p>
           <Link href={"/pharmacy?case=" + encodeURIComponent(record.sourceCaseId)}>
@@ -162,12 +178,13 @@ export default function ReviewPanel({ kind, input, enabled = true, onRestore, so
       {record && (
         <p>
           Worksheet {record.id.slice(0, 8)} · Revision {latest?.number} ·{" "}
-          {latest?.decision ? "Decision recorded" : latest?.check ? "Checked" : "Awaiting check"}
+          {latest?.decision ? "Decision recorded" : outdated ? "Recheck required" : latest?.check ? "Checked" : "Awaiting check"}
         </p>
       )}
       {record && (changed || !enabled) && (
         <p role="status">Inputs have changed. Run a fresh check before recording a decision.</p>
       )}
+      {outdated && <p role="status">The rules have changed. Run a fresh check to review this input with the current version.</p>}
       <div className="cap-actions">
         <button
           type="button"
@@ -197,7 +214,7 @@ export default function ReviewPanel({ kind, input, enabled = true, onRestore, so
             Decision
             <select value={decision} onChange={(e) => setDecision(e.target.value as Decision["action"])}>
               <option value="">Choose a decision</option>
-              {(["request clarification", "refer", "finish simulated review"] as const).map((x) => (
+              {latest?.check && decisionActions(kind, latest.check, !!record?.sourceAssessment).map((x) => (
                 <option key={x}>{x}</option>
               ))}
             </select>
@@ -230,10 +247,10 @@ export default function ReviewPanel({ kind, input, enabled = true, onRestore, so
             .slice()
             .reverse()
             .map((r) => (
-              <details key={r.number}>
+              <details key={r.number} id={"revision-" + r.number}>
                 <summary>
                   Revision {r.number} ·{" "}
-                  {r.number !== latest?.number ? "Superseded" : r.check ? "Checked" : "Awaiting check"}
+                  {r.number !== latest?.number ? "Superseded" : outdated ? "Checked with earlier rules" : r.check ? "Checked" : "Awaiting check"}
                   {r.decision ? " · " + r.decision.action : ""}
                 </summary>
                 <pre>{JSON.stringify(r.input, null, 2)}</pre>
@@ -247,6 +264,7 @@ export default function ReviewPanel({ kind, input, enabled = true, onRestore, so
                     Rationale: {r.decision.rationale}
                     <br />
                     Follow-up: {r.decision.followUp}
+                    {r.decision.draftId && <><br/><Link href={"/prescriptions?review=" + encodeURIComponent(r.decision.draftId) + "#typed-prescription"}>Open linked prescription draft</Link></>}
                   </p>
                 )}
               </details>

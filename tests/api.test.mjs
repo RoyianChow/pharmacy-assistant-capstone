@@ -40,10 +40,12 @@ const providerUrl = moduleUrl(`
 `);
 const { calls, control } = await import(providerUrl);
 const { assess, nextQuestions } = await import(engineUrl);
+const provenanceUrl = compile("../lib/assessment/provenance.ts", { "server-only": moduleUrl("export {}") });
 const { GET, POST } = await import(
   compile("../app/api/assessment/route.ts", {
     "@/lib/assessment/engine": engineUrl,
     "@/lib/assessment/jev": providerUrl,
+    "@/lib/assessment/provenance": provenanceUrl,
     "next/server": moduleUrl("export async function connection() {}"),
   })
 );
@@ -88,6 +90,19 @@ test("starting the assessment requires explicit consent before provider access",
     assert.match((await response.json()).error, /acknowledge/);
   }
   assert.equal(calls.length, 0);
+});
+
+test("accepted intake steps return a verifiable receipt without echoes of patient text or authentication secrets", async () => {
+  const submissionKey = "d7638592-8192-4222-a182-7a88366c726a";
+  const response = await POST(request({ submissionKey, consent: true, answers: [] }));
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  const { intakeProvenance } = await import(provenanceUrl);
+  const trace = intakeProvenance(submissionKey, [{ questionId: data.question.id, value: "no" }],
+    { kind: "incomplete" }, [data.stepReceipt, null]);
+  assert.equal(trace.verifiedSteps[0].mode, "demo");
+  assert.equal(trace.verifiedSteps[0].output, "emergency");
+  assert.equal(trace.verifiedSteps[0].provider, undefined);
 });
 
 test("enabling Jev blocks stale demo consent before any provider access", async () => {

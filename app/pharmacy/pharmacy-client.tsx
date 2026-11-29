@@ -175,7 +175,7 @@ export default function PharmacyClient() {
         <footer className="ph-queue-footer"><span><i/> Refreshes every 15 seconds</span><span>{updatedAt ? `Updated ${new Intl.DateTimeFormat("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" }).format(new Date(updatedAt))}` : "Waiting for submissions"}</span></footer>
       </section>
       <section className="ph-detail" aria-label="Selected assessment" tabIndex={-1} ref={detailRef}>
-        {selectedId ? <CaseDetail key={selectedId} id={selectedId} latestVersion={selectedVersion} onDirty={dirtyChanged} onSaving={setReviewSaving} onSaved={refresh} onClose={() => selectCase(null)}/> : <div className="ph-detail-placeholder"><div className="ph-placeholder-art"><span/><Icon name="note" size={41}/><i><Icon name="check" size={15}/></i></div><p className="ph-eyebrow">A CLEARER PICTURE, BEFORE THE VISIT</p><h2>Every detail in one place.</h2><p>Select a submission to see the patient’s answers,<br className="ph-desktop-break"/> screening outcome and review history.</p><div className="ph-placeholder-steps"><span>01 <strong>Read the assessment</strong></span><span>02 <strong>Record your review</strong></span><span>03 <strong>Plan the next step</strong></span></div><p className="ph-placeholder-note">Completing a review does not issue a prescription or contact the patient.</p></div>}
+        {selectedId ? <CaseDetail key={selectedId} id={selectedId} latestVersion={selectedVersion} onDirty={dirtyChanged} onSaving={setReviewSaving} onSaved={refresh} onDeleted={() => { applySelection(null); refresh(); }} onClose={() => selectCase(null)}/> : <div className="ph-detail-placeholder"><div className="ph-placeholder-art"><span/><Icon name="note" size={41}/><i><Icon name="check" size={15}/></i></div><p className="ph-eyebrow">A CLEARER PICTURE, BEFORE THE VISIT</p><h2>Every detail in one place.</h2><p>Select a submission to see the patient’s answers,<br className="ph-desktop-break"/> screening outcome and review history.</p><div className="ph-placeholder-steps"><span>01 <strong>Read the assessment</strong></span><span>02 <strong>Record your review</strong></span><span>03 <strong>Plan the next step</strong></span></div><p className="ph-placeholder-note">Completing a review does not issue a prescription or contact the patient.</p></div>}
       </section>
     </div>
     <footer className="ph-footer"><span>Pharmacy Assistant <span> / </span> Capstone demonstration</span><span>All times shown in Ontario time</span></footer>
@@ -188,7 +188,7 @@ function CaseRow({ item, selected, disabled, onSelect }: { item: CaseListItem; s
   </button>;
 }
 
-function CaseDetail({ id, latestVersion, onDirty, onSaving, onSaved, onClose }: { id: string; latestVersion?: number; onDirty: (value: boolean) => void; onSaving: (value: boolean) => void; onSaved: () => void; onClose: () => void }) {
+function CaseDetail({ id, latestVersion, onDirty, onSaving, onSaved, onDeleted, onClose }: { id: string; latestVersion?: number; onDirty: (value: boolean) => void; onSaving: (value: boolean) => void; onSaved: () => void; onDeleted: () => void; onClose: () => void }) {
   const [record, setRecord] = useState<PharmacyCase | null>(null);
   const [error, setError] = useState("");
   const [loadKey, setLoadKey] = useState(0);
@@ -201,6 +201,7 @@ function CaseDetail({ id, latestVersion, onDirty, onSaving, onSaved, onClose }: 
   const [reloading, setReloading] = useState(false);
   const [activeSection, setActiveSection] = useState<"overview" | "answers" | "review">("overview");
   const [uncertainSave, setUncertainSave] = useState(false);
+  const [linkedWorksheet, setLinkedWorksheet] = useState("");
   const keepDraft = useRef(false);
   const saveController = useRef<AbortController | null>(null);
   const dirty = !!record && (reviewer.trim() !== record.reviewerName || notes.trim() !== record.reviewNotes || reviewStatus !== record.status);
@@ -246,6 +247,36 @@ function CaseDetail({ id, latestVersion, onDirty, onSaving, onSaved, onClose }: 
   }
   function reload(keep: boolean) { keepDraft.current = keep; setReloading(true); setSuccess(""); setLoadKey(key => key + 1); }
 
+  async function deleteIntake() {
+    if (!record || saving || saveController.current || reloading || dirty || newerVersion) return;
+    if (!window.confirm(`Delete fictional assessment ${record.reference}, its contact details, answers and review history? This is permanent.`)) return;
+    const controller = new AbortController();
+    setLinkedWorksheet("");
+    saveController.current = controller;
+    setSaving(true); onSaving(true); setError(""); setSuccess("");
+    try {
+      const data = await fetchDashboard<{ deleted?: boolean }>(`/api/pharmacy/cases/${encodeURIComponent(id)}`, {
+        method: "DELETE", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ version: record.version }), signal: controller.signal,
+      });
+      if (data?.deleted !== true) throw new Error("Deletion could not be confirmed. Reopen the assessment to check.");
+      if (!controller.signal.aborted) onDeleted();
+    } catch (cause) {
+      if (!controller.signal.aborted) {
+        if (cause instanceof DashboardRequestError && cause.status === 404) onDeleted();
+        else {
+          if (cause instanceof DashboardRequestError && cause.status === 409) {
+            if (cause.worksheetHref) setLinkedWorksheet(cause.worksheetHref);
+            else setConflict(true);
+          }
+          setError(cause instanceof Error ? cause.message : "Removal could not be confirmed. Refresh the dashboard.");
+        }
+      }
+    } finally {
+      if (!controller.signal.aborted) { setSaving(false); onSaving(false); saveController.current = null; }
+    }
+  }
+
   if (!record) return <div className="ph-empty">{error ? <><h3>Assessment unavailable</h3><p role="alert">{error}</p><button type="button" className="ph-button ph-button-light" onClick={() => reload(false)}>Try again</button></> : <><span className="ph-spinner"/><p>Opening assessment…</p></>}</div>;
   const critical = ["medicines", "allergies"].map(questionId => record.summary.find(item => item.questionId === questionId) ?? { questionId, label: questionId, value: "Not provided in this assessment" });
   const rest = record.summary.filter(item => !["medicines", "allergies"].includes(item.questionId));
@@ -266,6 +297,21 @@ function CaseDetail({ id, latestVersion, onDirty, onSaving, onSaved, onClose }: 
       </div>
       <div className="ph-case-panel" role="tabpanel" id="ph-panel-answers" aria-labelledby="ph-tab-answers" hidden={activeSection !== "answers"} tabIndex={0}>
       <section className="ph-answer-section" aria-labelledby="ph-answers-title"><div className="ph-section-heading"><h3 id="ph-answers-title">Patient-reported information</h3><span>{record.summary.length} answers</span></div><p className="ph-section-description">Original submitted answers. Confirm these details with the patient.</p><dl className="ph-critical-answers">{critical.map(item => <SummaryAnswer key={item.questionId} item={item} compact/>)}</dl><details className="ph-all-answers" open><summary>Assessment answers <span>{rest.length}</span></summary><dl>{rest.map(item => <SummaryAnswer key={item.questionId} item={item}/>)}</dl></details></section>
+      <details className="ph-all-answers">
+        <summary>Intake processing history</summary>
+        {record.intakeProvenance ? <>
+          <p>The server screened the submitted answers using {record.intakeProvenance.screeningVersion} and reference set {record.intakeProvenance.referenceVersion}.</p>
+          <p>Verified {record.intakeProvenance.verifiedSteps.length} of {record.intakeProvenance.expectedSteps} steps on the submitted answer path. The expected count includes the final intake response.</p>
+          <ol>{record.intakeProvenance.verifiedSteps.map(step => <li key={step.index}>
+            <strong>{record.summary[step.index]?.label ?? "Final intake response"}</strong>
+            {" · "}{({ demo: "Local guided intake", guided: "Guided intake", fallback: "Guided fallback", jev: "Jev-assisted conversation" })[step.mode]}
+            {" · "}<time dateTime={step.at}>{formatDate(step.at)}</time>
+            {step.provider && <p>Requested model {step.provider.requestedModel}{step.provider.returnedModel && " · Returned model " + step.provider.returnedModel} · Prompt {step.provider.promptVersion}</p>}
+            {step.provider?.questionChoice && <p>Provider question choice {step.provider.questionChoice}{step.provider.intentChoice && " · Response intent " + step.provider.intentChoice}</p>}
+            <small>{step.intakeVersion} · {step.output}</small>
+          </li>)}</ol>
+        </> : <p>Processing history was unavailable when this case was saved.</p>}
+      </details>
       <button type="button" className="ph-button ph-button-primary" onClick={() => setActiveSection("review")}>Continue to review <Icon name="arrow" size={15}/></button>
       </div>
       <div className="ph-case-panel" role="tabpanel" id="ph-panel-review" aria-labelledby="ph-tab-review" hidden={activeSection !== "review"} tabIndex={0}>
@@ -277,6 +323,10 @@ function CaseDetail({ id, latestVersion, onDirty, onSaving, onSaved, onClose }: 
       </section>
       <section className="ph-history" aria-labelledby="ph-history-title"><div className="ph-section-heading"><h3 id="ph-history-title">Review history</h3><span>{record.reviewHistory.length} {record.reviewHistory.length === 1 ? "update" : "updates"}</span></div>{record.reviewHistory.length ? <ol>{[...record.reviewHistory].reverse().map((event, index) => <li key={`${event.createdAt}-${index}`}><span className="ph-history-dot"/><div><div className="ph-history-heading"><strong>{event.reviewerName || "Unnamed reviewer"}</strong><StatusBadge status={event.status}/></div><time dateTime={event.createdAt}>{formatDate(event.createdAt)}</time>{event.notes ? <p>{event.notes}</p> : <p className="ph-muted">No notes added.</p>}</div></li>)}</ol> : <p className="ph-section-description">No review has been recorded yet.</p>}</section>
       </div>
+      {activeSection === "review" && <div>
+        {linkedWorksheet && <p><Link href={linkedWorksheet}>Open the linked worksheet</Link></p>}
+        <button type="button" className="ph-button ph-button-light" disabled={dirty || saving || reloading || conflict || newerVersion || uncertainSave} onClick={deleteIntake}>Delete fictional intake</button>
+      </div>}
     </div>
   </article>;
 }
