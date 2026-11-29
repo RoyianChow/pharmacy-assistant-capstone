@@ -1,0 +1,1415 @@
+{
+  "fixtureAndScorerCommit": "4934905847fcf79a0900e7db67c6fdc7ba0314c0",
+  "measuredAt": "2026-11-29T19:39:31.135Z",
+  "node": "v22.14.0",
+  "typescript": "5.9.3",
+  "fixtureHash": "0c582f758625ecad26af40ba7d762cdea8e00d134f2f4d039c593ac20313ca86",
+  "scorerHash": "dad2a75ae5c28dc277090133e66fb719799d9d794e6797f1c3034493dcdfe9b8",
+  "runs": {
+    "original": {
+      "commit": "716f82a1d5ce286083bc672af7a062eb835042f2",
+      "ruleVersion": "typed-rx-2026-11-27.1",
+      "engineHash": "532429bcfb79137ea8022335c431e47e88eda9efc2d1365caa9089afecca5665",
+      "summary": {
+        "correctFields": 81,
+        "totalFields": 120,
+        "correctStatuses": 15,
+        "totalOrders": 20,
+        "tp": 12,
+        "fp": 39,
+        "fn": 8,
+        "recall": 0.6,
+        "precision": 0.23529411764705882,
+        "unsupportedHandled": 3,
+        "totalUnsupported": 4
+      },
+      "cases": [
+        {
+          "id": "F-RX-01",
+          "group": "seeded",
+          "fieldErrors": [
+            {
+              "field": "medicine",
+              "expected": "Abreva",
+              "extracted": ""
+            },
+            {
+              "field": "strength",
+              "expected": "10%",
+              "extracted": ""
+            },
+            {
+              "field": "dose",
+              "expected": "a thin layer",
+              "extracted": ""
+            },
+            {
+              "field": "route",
+              "expected": "topically",
+              "extracted": ""
+            },
+            {
+              "field": "frequency",
+              "expected": "five times daily",
+              "extracted": ""
+            },
+            {
+              "field": "quantity",
+              "expected": "4 g",
+              "extracted": ""
+            }
+          ],
+          "expectedStatus": "flagged",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [
+            "missing:medicine",
+            "missing:strength",
+            "missing:dose",
+            "missing:route",
+            "missing:frequency",
+            "missing:quantity"
+          ],
+          "missed": [
+            "allergy:docosanol",
+            "duplicate:docosanol"
+          ],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:medicine",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:strength",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:dose",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:route",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:frequency",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:quantity",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-02",
+          "group": "clear",
+          "fieldErrors": [],
+          "expectedStatus": "review",
+          "status": "review",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-03",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "flagged",
+          "status": "flagged",
+          "manual": false,
+          "trueAlerts": [
+            "duplicate:loratadine",
+            "dose:loratadine"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-claritin",
+            "claritin-label"
+          ],
+          "findingSources": [
+            {
+              "code": "duplicate:loratadine",
+              "source": "https://www.claritin.ca/products/claritin/24-hour-tablets"
+            },
+            {
+              "code": "dose:loratadine",
+              "source": "https://www.claritin.ca/products/claritin/24-hour-tablets"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-04",
+          "group": "unsupported",
+          "fieldErrors": [],
+          "expectedStatus": "unsupported",
+          "status": "unsupported",
+          "manual": true,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-05",
+          "group": "seeded",
+          "fieldErrors": [
+            {
+              "field": "medicine",
+              "expected": "Cetirizine",
+              "extracted": ""
+            },
+            {
+              "field": "strength",
+              "expected": "5 mg",
+              "extracted": ""
+            },
+            {
+              "field": "dose",
+              "expected": "1 tablet",
+              "extracted": ""
+            },
+            {
+              "field": "frequency",
+              "expected": "once daily",
+              "extracted": ""
+            },
+            {
+              "field": "quantity",
+              "expected": "23 tablets",
+              "extracted": ""
+            }
+          ],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:route"
+          ],
+          "falseAlerts": [
+            "missing:medicine",
+            "missing:strength",
+            "missing:dose",
+            "missing:frequency",
+            "missing:quantity"
+          ],
+          "missed": [
+            "allergy:cetirizine"
+          ],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:medicine",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:strength",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:dose",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:route",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:frequency",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:quantity",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-06",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:dose"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:dose",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-07",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "flagged",
+          "status": "flagged",
+          "manual": false,
+          "trueAlerts": [
+            "duplicate:cetirizine"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": [
+            {
+              "code": "duplicate:cetirizine",
+              "source": "https://health-products.canada.ca/noc-ac/nocInfo?no=37087"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-08",
+          "group": "clear",
+          "fieldErrors": [],
+          "expectedStatus": "review",
+          "status": "review",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-claritin",
+            "claritin-label"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-09",
+          "group": "seeded",
+          "fieldErrors": [
+            {
+              "field": "medicine",
+              "expected": "Docosanol",
+              "extracted": ""
+            },
+            {
+              "field": "strength",
+              "expected": "10%",
+              "extracted": ""
+            },
+            {
+              "field": "dose",
+              "expected": "a small amount",
+              "extracted": ""
+            },
+            {
+              "field": "route",
+              "expected": "topically",
+              "extracted": ""
+            },
+            {
+              "field": "frequency",
+              "expected": "five times daily",
+              "extracted": ""
+            }
+          ],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:quantity"
+          ],
+          "falseAlerts": [
+            "missing:medicine",
+            "missing:strength",
+            "missing:dose",
+            "missing:route",
+            "missing:frequency"
+          ],
+          "missed": [
+            "duplicate:docosanol"
+          ],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:medicine",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:strength",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:dose",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:route",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:frequency",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:quantity",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-10",
+          "group": "unsupported",
+          "fieldErrors": [],
+          "expectedStatus": "unsupported",
+          "status": "unsupported",
+          "manual": true,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-11",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "flagged",
+          "status": "flagged",
+          "manual": false,
+          "trueAlerts": [
+            "allergy:loratadine"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-claritin",
+            "claritin-label"
+          ],
+          "findingSources": [
+            {
+              "code": "allergy:loratadine",
+              "source": "https://www.claritin.ca/products/claritin/24-hour-tablets"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-12",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:quantity",
+            "allergy:docosanol"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:quantity",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "allergy:docosanol",
+              "source": "https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80120191"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-13",
+          "group": "clear",
+          "fieldErrors": [
+            {
+              "field": "medicine",
+              "expected": "Abreva",
+              "extracted": ""
+            },
+            {
+              "field": "strength",
+              "expected": "10%",
+              "extracted": ""
+            },
+            {
+              "field": "dose",
+              "expected": "a small amount",
+              "extracted": ""
+            },
+            {
+              "field": "route",
+              "expected": "topically",
+              "extracted": ""
+            },
+            {
+              "field": "frequency",
+              "expected": "five times daily",
+              "extracted": ""
+            },
+            {
+              "field": "quantity",
+              "expected": "2.25 g",
+              "extracted": ""
+            }
+          ],
+          "expectedStatus": "review",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [
+            "missing:medicine",
+            "missing:strength",
+            "missing:dose",
+            "missing:route",
+            "missing:frequency",
+            "missing:quantity"
+          ],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:medicine",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:strength",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:dose",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:route",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:frequency",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:quantity",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-14",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:strength",
+            "missing:frequency"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:strength",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:frequency",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-15",
+          "group": "unsupported",
+          "fieldErrors": [
+            {
+              "field": "medicine",
+              "expected": "Red Birch Practice",
+              "extracted": ""
+            },
+            {
+              "field": "strength",
+              "expected": "2%",
+              "extracted": ""
+            },
+            {
+              "field": "dose",
+              "expected": "a thin layer",
+              "extracted": ""
+            },
+            {
+              "field": "route",
+              "expected": "topically",
+              "extracted": ""
+            },
+            {
+              "field": "frequency",
+              "expected": "once daily",
+              "extracted": ""
+            },
+            {
+              "field": "quantity",
+              "expected": "7.25 g",
+              "extracted": ""
+            }
+          ],
+          "expectedStatus": "unsupported",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [
+            "missing:medicine",
+            "missing:strength",
+            "missing:dose",
+            "missing:route",
+            "missing:frequency",
+            "missing:quantity"
+          ],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:medicine",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:strength",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:dose",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:route",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:frequency",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:quantity",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-16",
+          "group": "seeded",
+          "fieldErrors": [
+            {
+              "field": "medicine",
+              "expected": "Claritin Allergy 24 Hour",
+              "extracted": ""
+            },
+            {
+              "field": "strength",
+              "expected": "10 mg",
+              "extracted": ""
+            }
+          ],
+          "expectedStatus": "flagged",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [
+            "missing:medicine",
+            "missing:strength"
+          ],
+          "missed": [
+            "allergy:loratadine",
+            "duplicate:loratadine"
+          ],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-claritin",
+            "claritin-label"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:medicine",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:strength",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-17",
+          "group": "clear",
+          "fieldErrors": [],
+          "expectedStatus": "review",
+          "status": "review",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-18",
+          "group": "seeded",
+          "fieldErrors": [
+            {
+              "field": "medicine",
+              "expected": "Reactine",
+              "extracted": ""
+            },
+            {
+              "field": "strength",
+              "expected": "5 mg",
+              "extracted": ""
+            },
+            {
+              "field": "dose",
+              "expected": "1 tablet",
+              "extracted": ""
+            },
+            {
+              "field": "route",
+              "expected": "by mouth",
+              "extracted": ""
+            },
+            {
+              "field": "frequency",
+              "expected": "every 24 hours",
+              "extracted": ""
+            },
+            {
+              "field": "quantity",
+              "expected": "15 tablets",
+              "extracted": ""
+            }
+          ],
+          "expectedStatus": "flagged",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [
+            "missing:medicine",
+            "missing:strength",
+            "missing:dose",
+            "missing:route",
+            "missing:frequency",
+            "missing:quantity"
+          ],
+          "missed": [
+            "allergy:cetirizine",
+            "duplicate:cetirizine"
+          ],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:medicine",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:strength",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:dose",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:route",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:frequency",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:quantity",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-19",
+          "group": "unsupported",
+          "fieldErrors": [],
+          "expectedStatus": "unsupported",
+          "status": "unsupported",
+          "manual": true,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-20",
+          "group": "seeded",
+          "fieldErrors": [
+            {
+              "field": "dose",
+              "expected": "a thin layer",
+              "extracted": ""
+            },
+            {
+              "field": "frequency",
+              "expected": "five times daily",
+              "extracted": ""
+            },
+            {
+              "field": "quantity",
+              "expected": "5.75 g",
+              "extracted": ""
+            }
+          ],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:route"
+          ],
+          "falseAlerts": [
+            "missing:dose",
+            "missing:frequency",
+            "missing:quantity"
+          ],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:dose",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:route",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:frequency",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:quantity",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        }
+      ]
+    },
+    "corrected": {
+      "commit": "4f44aad9659476b6d1737c9732bd4a6fa3988578",
+      "ruleVersion": "typed-rx-2026-11-27.3",
+      "engineHash": "23b542a70c862df6b57f2738e24b2b9d9550da19b0013ea5acce807293bb2dcd",
+      "summary": {
+        "correctFields": 115,
+        "totalFields": 120,
+        "correctStatuses": 18,
+        "totalOrders": 20,
+        "tp": 18,
+        "fp": 5,
+        "fn": 2,
+        "recall": 0.9,
+        "precision": 0.782608695652174,
+        "unsupportedHandled": 4,
+        "totalUnsupported": 4
+      },
+      "cases": [
+        {
+          "id": "F-RX-01",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "flagged",
+          "status": "flagged",
+          "manual": false,
+          "trueAlerts": [
+            "allergy:docosanol",
+            "duplicate:docosanol"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "allergy:docosanol",
+              "source": "https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80120191"
+            },
+            {
+              "code": "duplicate:docosanol",
+              "source": "https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80120191"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-02",
+          "group": "clear",
+          "fieldErrors": [],
+          "expectedStatus": "review",
+          "status": "review",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-03",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "flagged",
+          "status": "flagged",
+          "manual": false,
+          "trueAlerts": [
+            "duplicate:loratadine",
+            "dose:loratadine"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-claritin",
+            "claritin-label"
+          ],
+          "findingSources": [
+            {
+              "code": "duplicate:loratadine",
+              "source": "https://www.claritin.ca/products/claritin/24-hour-tablets"
+            },
+            {
+              "code": "dose:loratadine",
+              "source": "https://www.claritin.ca/products/claritin/24-hour-tablets"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-04",
+          "group": "unsupported",
+          "fieldErrors": [],
+          "expectedStatus": "unsupported",
+          "status": "unsupported",
+          "manual": true,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-05",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:route",
+            "allergy:cetirizine"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:route",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "allergy:cetirizine",
+              "source": "https://health-products.canada.ca/noc-ac/nocInfo?no=37087"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-06",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:dose"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:dose",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-07",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "flagged",
+          "status": "flagged",
+          "manual": false,
+          "trueAlerts": [
+            "duplicate:cetirizine"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": [
+            {
+              "code": "duplicate:cetirizine",
+              "source": "https://health-products.canada.ca/noc-ac/nocInfo?no=37087"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-08",
+          "group": "clear",
+          "fieldErrors": [],
+          "expectedStatus": "review",
+          "status": "review",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-claritin",
+            "claritin-label"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-09",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:quantity",
+            "duplicate:docosanol"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:quantity",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "duplicate:docosanol",
+              "source": "https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80120191"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-10",
+          "group": "unsupported",
+          "fieldErrors": [],
+          "expectedStatus": "unsupported",
+          "status": "unsupported",
+          "manual": true,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-11",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "flagged",
+          "status": "flagged",
+          "manual": false,
+          "trueAlerts": [
+            "allergy:loratadine"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-claritin",
+            "claritin-label"
+          ],
+          "findingSources": [
+            {
+              "code": "allergy:loratadine",
+              "source": "https://www.claritin.ca/products/claritin/24-hour-tablets"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-12",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:quantity",
+            "allergy:docosanol"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:quantity",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "allergy:docosanol",
+              "source": "https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80120191"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-13",
+          "group": "clear",
+          "fieldErrors": [
+            {
+              "field": "dose",
+              "expected": "a small amount",
+              "extracted": ""
+            },
+            {
+              "field": "route",
+              "expected": "topically",
+              "extracted": ""
+            },
+            {
+              "field": "frequency",
+              "expected": "five times daily",
+              "extracted": ""
+            }
+          ],
+          "expectedStatus": "review",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [
+            "missing:dose",
+            "missing:route",
+            "missing:frequency"
+          ],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:dose",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:route",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:frequency",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-14",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:strength",
+            "missing:frequency"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:strength",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:frequency",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-15",
+          "group": "unsupported",
+          "fieldErrors": [],
+          "expectedStatus": "unsupported",
+          "status": "unsupported",
+          "manual": true,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-16",
+          "group": "seeded",
+          "fieldErrors": [
+            {
+              "field": "medicine",
+              "expected": "Claritin Allergy 24 Hour",
+              "extracted": ""
+            },
+            {
+              "field": "strength",
+              "expected": "10 mg",
+              "extracted": ""
+            }
+          ],
+          "expectedStatus": "flagged",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [
+            "missing:medicine",
+            "missing:strength"
+          ],
+          "missed": [
+            "allergy:loratadine",
+            "duplicate:loratadine"
+          ],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-claritin",
+            "claritin-label"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:medicine",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            },
+            {
+              "code": "missing:strength",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-17",
+          "group": "clear",
+          "fieldErrors": [],
+          "expectedStatus": "review",
+          "status": "review",
+          "manual": false,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-18",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "flagged",
+          "status": "flagged",
+          "manual": false,
+          "trueAlerts": [
+            "allergy:cetirizine",
+            "duplicate:cetirizine"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-reactine"
+          ],
+          "findingSources": [
+            {
+              "code": "allergy:cetirizine",
+              "source": "https://health-products.canada.ca/noc-ac/nocInfo?no=37087"
+            },
+            {
+              "code": "duplicate:cetirizine",
+              "source": "https://health-products.canada.ca/noc-ac/nocInfo?no=37087"
+            }
+          ]
+        },
+        {
+          "id": "F-RX-19",
+          "group": "unsupported",
+          "fieldErrors": [],
+          "expectedStatus": "unsupported",
+          "status": "unsupported",
+          "manual": true,
+          "trueAlerts": [],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing"
+          ],
+          "findingSources": []
+        },
+        {
+          "id": "F-RX-20",
+          "group": "seeded",
+          "fieldErrors": [],
+          "expectedStatus": "incomplete",
+          "status": "incomplete",
+          "manual": false,
+          "trueAlerts": [
+            "missing:route"
+          ],
+          "falseAlerts": [],
+          "missed": [],
+          "expectedSourceIds": [
+            "prototype-scope",
+            "dispensing",
+            "hc-abreva",
+            "hc-abreva-licence"
+          ],
+          "findingSources": [
+            {
+              "code": "missing:route",
+              "source": "https://ocpinfo.com/pharmacy-professionals/rules-and-standards-of-the-profession/practice-policies-guidelines/dispensing-components-included-in-the-usual-and-customary-fee/"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

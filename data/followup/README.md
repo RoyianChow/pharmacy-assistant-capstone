@@ -15,3 +15,29 @@ The case author used the documented product scope, previously published aggregat
 3. Count each issue code once per case. Missing means an absent or conflicting required field needs clarification. Allergy and duplicate labels indicate a recorded active-ingredient match within the three-product scope. Dose labels count only the documented adult Claritin rule. Report detected, missed and false alerts across all 20 orders, including any alerts on clear or unsupported orders. Report recall as detected / (detected + missed) and precision as detected / (detected + false). Return an undefined percentage if its denominator is zero.
 4. Score status separately. A missing field takes precedence (`incomplete`). Complete orders with a supported finding are `flagged`, clear in-scope orders are `review`, and complete out-of-list orders are `unsupported`. For out-of-list orders, report whether the result explicitly leaves a check for manual review. No interaction, class allergy, comprehensive dose or document authenticity determination is labelled.
 5. Report raw counts, per-case errors, sources and the tested release. The proposal's 95% field, 90% recall and 80% precision targets provide context. If comparing versions, run each fixed engine once on the identical sealed set using the same scorer. A secondary result describes this sample only. The original tagged evaluation and volunteer study are separate.
+
+## Results from November 29, 2026
+
+The case set, protocol and scorer were committed at `4934905847fcf79a0900e7db67c6fdc7ba0314c0` before the run. A single scorer invocation applied the two fixed releases to the same 20 previously unscored orders. Results were independently recounted from the case-level outputs. The runner used Node 22.14.0 and TypeScript 5.9.3. [Per-case results, source URLs and file hashes](../../docs/evaluation/prescription-followup.json)
+
+| Measure on the secondary set | Original rules · `716f82a` | Corrected rules · `4f44aad` |
+| --- | ---: | ---: |
+| Extracted fields correct before edits | 81/120 (67.5%) | 115/120 (95.8%) |
+| Correct worksheet status | 15/20 | 18/20 |
+| Labelled issues detected (recall) | 12/20 (60.0%) | 18/20 (90.0%) |
+| Raised alerts correct (precision) | 12/51 (23.5%) | 18/23 (78.3%) |
+| Missed issues / false alerts | 8 / 39 | 2 / 5 |
+| Outside-list orders marked for manual review | 3/4 | 4/4 |
+
+The corrected release reached the contextual field and recall targets. Precision fell below 80% on this sample. Both remaining errors arose when extraction lost information present in the original order.
+
+- **F-RX-13** included the site “to the lip border” between an explicitly stated route and frequency. The corrected parser left dose, route and frequency blank. Three missing-field alerts changed the expected clear review to incomplete.
+- **F-RX-16** put “Claritin Allergy 24 Hour” and its strength on an unlabelled header line. The corrected parser left medicine and strength blank, raised two missing-field alerts and missed both the expected ingredient allergy and duplicate. Its result was incomplete.
+
+After locking, normalized order-text comparisons found zero exact matches with the 50 original benchmark prescriptions and four known regression examples. This comparison ignored case and whitespace. The chosen products and kinds of problems recur by design. These 20 purposefully selected examples describe performance on the stated layouts and product references. They provide no estimate of prevalence in practice or clinical accuracy. Findings in the results link to URLs in the appropriate case reference lists. That comparison checks catalogue membership only.
+
+To reproduce the paired run at the repository root, choose an output path that does not already exist. The scorer reads the committed fixture and the two committed engines.
+
+```powershell
+node scripts/score-prescription-followup.mjs 4934905847fcf79a0900e7db67c6fdc7ba0314c0 docs/evaluation/prescription-followup-reproduction.json
+```
