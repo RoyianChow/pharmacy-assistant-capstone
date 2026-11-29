@@ -1,0 +1,665 @@
+{
+  "name": "November 29 secondary typed-prescription benchmark",
+  "version": "2026-11-29.1",
+  "targetCommit": "4f44aad9659476b6d1737c9732bd4a6fa3988578",
+  "prescriptions": [
+    {
+      "id": "F-RX-01",
+      "family": "sentence-order",
+      "input": {
+        "text": "Abreva 10% cream. Apply a thin layer topically five times daily. Dispense 4 g.",
+        "allergies": [
+          "docosanol"
+        ],
+        "medications": [
+          "docosanol"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Abreva",
+          "strength": "10%",
+          "dose": "a thin layer",
+          "route": "topically",
+          "frequency": "five times daily",
+          "quantity": "4 g"
+        },
+        "issues": [
+          "allergy:docosanol",
+          "duplicate:docosanol"
+        ],
+        "status": "flagged"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-abreva",
+        "hc-abreva-licence"
+      ]
+    },
+    {
+      "id": "F-RX-02",
+      "family": "shuffled-labels",
+      "input": {
+        "text": "Quantity: 29 tablets\nMedicine: Reactine Regular Strength\nDose: 1 tablet\nRoute: oral\nStrength: 5 mg\nFrequency: once daily",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "clear",
+        "fields": {
+          "medicine": "Reactine Regular Strength",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "29 tablets"
+        },
+        "issues": [],
+        "status": "review"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "F-RX-03",
+      "family": "mixed-lines",
+      "input": {
+        "text": "Medication: Claritin Allergy 24 Hour\nStrength: 10 mg\nTake 1 tablet by mouth twice daily.\nDispense 26 tablets.",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "loratadine"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Claritin Allergy 24 Hour",
+          "strength": "10 mg",
+          "dose": "1 tablet",
+          "route": "by mouth",
+          "frequency": "twice daily",
+          "quantity": "26 tablets"
+        },
+        "issues": [
+          "dose:loratadine",
+          "duplicate:loratadine"
+        ],
+        "status": "flagged"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "F-RX-04",
+      "family": "pipe-form",
+      "input": {
+        "text": "Medicine: North Path Practice Gel | Strength: 1.2% | Dose: a thin layer | Route: topical | Frequency: once daily | Quantity: 5.5 g",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "unsupported",
+        "fields": {
+          "medicine": "North Path Practice Gel",
+          "strength": "1.2%",
+          "dose": "a thin layer",
+          "route": "topical",
+          "frequency": "once daily",
+          "quantity": "5.5 g"
+        },
+        "issues": [],
+        "status": "unsupported"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing"
+      ]
+    },
+    {
+      "id": "F-RX-05",
+      "family": "sentence-order",
+      "input": {
+        "text": "Cetirizine 5 mg. Take 1 tablet once daily. Supply 23 tablets.",
+        "allergies": [
+          "cetirizine"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Cetirizine",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "",
+          "frequency": "once daily",
+          "quantity": "23 tablets"
+        },
+        "issues": [
+          "missing:route",
+          "allergy:cetirizine"
+        ],
+        "status": "incomplete"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "F-RX-06",
+      "family": "label-card",
+      "input": {
+        "text": "Medicine: Abreva\nStrength: 10%\nRoute: topical\nFrequency: five times daily\nQuantity: 4.25 g",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Abreva",
+          "strength": "10%",
+          "dose": "",
+          "route": "topical",
+          "frequency": "five times daily",
+          "quantity": "4.25 g"
+        },
+        "issues": [
+          "missing:dose"
+        ],
+        "status": "incomplete"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-abreva",
+        "hc-abreva-licence"
+      ]
+    },
+    {
+      "id": "F-RX-07",
+      "family": "shuffled-labels",
+      "input": {
+        "text": "Medicine: Reactine Regular Strength\nQuantity: 16 tablets\nStrength: 5 mg\nRoute: by mouth\nDose: 1 tablet\nFrequency: once daily",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "cetirizine"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Reactine Regular Strength",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "by mouth",
+          "frequency": "once daily",
+          "quantity": "16 tablets"
+        },
+        "issues": [
+          "duplicate:cetirizine"
+        ],
+        "status": "flagged"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "F-RX-08",
+      "family": "prose-lines",
+      "input": {
+        "text": "Loratadine 10 mg\nTake 1 tablet by mouth once daily.\nDispense 27 tablets.",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "clear",
+        "fields": {
+          "medicine": "Loratadine",
+          "strength": "10 mg",
+          "dose": "1 tablet",
+          "route": "by mouth",
+          "frequency": "once daily",
+          "quantity": "27 tablets"
+        },
+        "issues": [],
+        "status": "review"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "F-RX-09",
+      "family": "sentence-order",
+      "input": {
+        "text": "Docosanol 10% cream. Apply a small amount topically five times daily.",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "Abreva"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Docosanol",
+          "strength": "10%",
+          "dose": "a small amount",
+          "route": "topically",
+          "frequency": "five times daily",
+          "quantity": ""
+        },
+        "issues": [
+          "missing:quantity",
+          "duplicate:docosanol"
+        ],
+        "status": "incomplete"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-abreva",
+        "hc-abreva-licence"
+      ]
+    },
+    {
+      "id": "F-RX-10",
+      "family": "paired-labelled-lines",
+      "input": {
+        "text": "Medicine: South Ridge Practice Tablet; Strength: 6 mg\nDose: 1 tablet; Route: oral\nFrequency: once daily; Quantity: 13 tablets",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "unsupported",
+        "fields": {
+          "medicine": "South Ridge Practice Tablet",
+          "strength": "6 mg",
+          "dose": "1 tablet",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "13 tablets"
+        },
+        "issues": [],
+        "status": "unsupported"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing"
+      ]
+    },
+    {
+      "id": "F-RX-11",
+      "family": "pipe-form",
+      "input": {
+        "text": "Frequency: once daily | Dose: 1 tablet | Route: oral | Medicine: Loratadine | Strength: 10 mg | Quantity: 24 tablets",
+        "allergies": [
+          "loratadine"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Loratadine",
+          "strength": "10 mg",
+          "dose": "1 tablet",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "24 tablets"
+        },
+        "issues": [
+          "allergy:loratadine"
+        ],
+        "status": "flagged"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "F-RX-12",
+      "family": "repeated-field",
+      "input": {
+        "text": "Medicine: Abreva\nStrength: 10%\nDose: a thin layer\nRoute: topical\nFrequency: five times daily\nQuantity: 2.5 g\nQuantity: 3.75 g",
+        "allergies": [
+          "docosanol"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Abreva",
+          "strength": "10%",
+          "dose": "a thin layer",
+          "route": "topical",
+          "frequency": "five times daily",
+          "quantity": ""
+        },
+        "issues": [
+          "missing:quantity",
+          "allergy:docosanol"
+        ],
+        "status": "incomplete"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-abreva",
+        "hc-abreva-licence"
+      ]
+    },
+    {
+      "id": "F-RX-13",
+      "family": "sentence-order",
+      "input": {
+        "text": "Abreva 10% cream. Apply a small amount topically to the lip border five times daily. Supply 2.25 g.",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "clear",
+        "fields": {
+          "medicine": "Abreva",
+          "strength": "10%",
+          "dose": "a small amount",
+          "route": "topically",
+          "frequency": "five times daily",
+          "quantity": "2.25 g"
+        },
+        "issues": [],
+        "status": "review"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-abreva",
+        "hc-abreva-licence"
+      ]
+    },
+    {
+      "id": "F-RX-14",
+      "family": "mixed-lines",
+      "input": {
+        "text": "Medicine: Reactine Regular Strength\nDose: 1 tablet\nRoute: oral\nQuantity: 18 tablets",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Reactine Regular Strength",
+          "strength": "",
+          "dose": "1 tablet",
+          "route": "oral",
+          "frequency": "",
+          "quantity": "18 tablets"
+        },
+        "issues": [
+          "missing:strength",
+          "missing:frequency"
+        ],
+        "status": "incomplete"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "F-RX-15",
+      "family": "sentence-order",
+      "input": {
+        "text": "Red Birch Practice 2% cream. Apply a thin layer topically once daily. Dispense 7.25 g.",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "unsupported",
+        "fields": {
+          "medicine": "Red Birch Practice",
+          "strength": "2%",
+          "dose": "a thin layer",
+          "route": "topically",
+          "frequency": "once daily",
+          "quantity": "7.25 g"
+        },
+        "issues": [],
+        "status": "unsupported"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing"
+      ]
+    },
+    {
+      "id": "F-RX-16",
+      "family": "prose-lines",
+      "input": {
+        "text": "Claritin Allergy 24 Hour 10 mg tablet\nTake 1 tablet orally once daily.\nDispense 33 tablets.",
+        "allergies": [
+          "loratadine"
+        ],
+        "medications": [
+          "Claritin"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Claritin Allergy 24 Hour",
+          "strength": "10 mg",
+          "dose": "1 tablet",
+          "route": "orally",
+          "frequency": "once daily",
+          "quantity": "33 tablets"
+        },
+        "issues": [
+          "allergy:loratadine",
+          "duplicate:loratadine"
+        ],
+        "status": "flagged"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-claritin",
+        "claritin-label"
+      ]
+    },
+    {
+      "id": "F-RX-17",
+      "family": "paired-labelled-lines",
+      "input": {
+        "text": "Medicine: Cetirizine; Strength: 5 mg\nDose: 1 tablet; Route: by mouth\nFrequency: once daily; Quantity: 21 tablets",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "clear",
+        "fields": {
+          "medicine": "Cetirizine",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "by mouth",
+          "frequency": "once daily",
+          "quantity": "21 tablets"
+        },
+        "issues": [],
+        "status": "review"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "F-RX-18",
+      "family": "sentence-order",
+      "input": {
+        "text": "Reactine 5 mg. Take 1 tablet by mouth every 24 hours. Dispense 15 tablets.",
+        "allergies": [
+          "cetirizine"
+        ],
+        "medications": [
+          "cetirizine"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Reactine",
+          "strength": "5 mg",
+          "dose": "1 tablet",
+          "route": "by mouth",
+          "frequency": "every 24 hours",
+          "quantity": "15 tablets"
+        },
+        "issues": [
+          "allergy:cetirizine",
+          "duplicate:cetirizine"
+        ],
+        "status": "flagged"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-reactine"
+      ]
+    },
+    {
+      "id": "F-RX-19",
+      "family": "label-card",
+      "input": {
+        "text": "Medicine: Lake Lantern Practice Drops\nStrength: 1 mg/mL\nDose: 0.25 mL\nRoute: oral\nFrequency: once daily\nQuantity: 8 mL",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "unsupported",
+        "fields": {
+          "medicine": "Lake Lantern Practice Drops",
+          "strength": "1 mg/mL",
+          "dose": "0.25 mL",
+          "route": "oral",
+          "frequency": "once daily",
+          "quantity": "8 mL"
+        },
+        "issues": [],
+        "status": "unsupported"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing"
+      ]
+    },
+    {
+      "id": "F-RX-20",
+      "family": "prose-lines",
+      "input": {
+        "text": "Abreva 10% cream\nApply a thin layer five times daily.\nSupply 5.75 g.",
+        "allergies": [
+          "None reported"
+        ],
+        "medications": [
+          "None reported"
+        ]
+      },
+      "expected": {
+        "group": "seeded",
+        "fields": {
+          "medicine": "Abreva",
+          "strength": "10%",
+          "dose": "a thin layer",
+          "route": "",
+          "frequency": "five times daily",
+          "quantity": "5.75 g"
+        },
+        "issues": [
+          "missing:route"
+        ],
+        "status": "incomplete"
+      },
+      "sources": [
+        "prototype-scope",
+        "dispensing",
+        "hc-abreva",
+        "hc-abreva-licence"
+      ]
+    }
+  ]
+}
