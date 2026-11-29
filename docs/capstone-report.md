@@ -4,6 +4,16 @@
 
 ## What the prototype does
 
+### November 29 update
+
+The November 29 application passed all **182 automated tests**, lint and the production build. The local browser rehearsals cover the pharmacist workflows described below. [Tested application revision](https://github.com/RoyianChow/pharmacy-assistant-capstone/commit/09b1374bd00ec02ee0d7c85b1d1805775c7ff1d7)
+
+A pharmacist can now record **no prescription** or open a simulated prescription draft from an eligible assessment. The draft starts with the reviewed ingredient and links to the exact assessment revision. Staff confirm the other five fields and the patient profile, run verification, then record a decision. An incomplete check or a superseded source blocks completion. [Browser rehearsal](evaluation/linked-draft-browser.json)
+
+The dashboard now shows the processing history for newly submitted intakes. In the local guided rehearsal, all 14 original answers and the final result matched 15 signed steps. The reviewer could reopen the case and its decision. Staff can also remove a fictional intake and its review history after deleting linked worksheets. A late retry of the deleted submission cannot recreate it. The PostgreSQL 16 storage check exercised two concurrent draft creations, stale deletion, linked record protection and a submission retry racing with deletion. [Intake browser evidence](evaluation/intake-browser-2026-11-29.json)
+
+A new benchmark used **20 additional fictional prescriptions**, locked before either engine ran. With the same inputs, the November 27 corrected parser improved field extraction from **81/120 to 115/120** and detected **18/20** labelled issues. Of its 23 alerts, **18 were correct (78.3%)**. This falls short of the proposal's 80% precision target. Two orders accounted for all five false alerts and both missed issues. Version `.4` handles their explicit lip-site wording and number-bearing product names. That change has regression coverage. Its precision on an unopened benchmark is unknown. The original 40-case results below still describe the frozen release. [Paired scores and method](../data/followup/README.md) · [Per-order findings](evaluation/prescription-followup.json)
+
 A fictional patient completes conversational intake. Jev can select approved questions with a guided fallback. A staff member reviews the original answers and records explicit observations for the adult Ontario allergic rhinitis or recurrent cold sore pathway. Deterministic rules return a possible option for pharmacist review, a request for information, referral or an outside-scope result. A warning takes precedence over a possible option. The patient-facing chat leaves prescribing decisions to the pharmacist.
 
 In the typed-prescription workspace, the original order stays visible beside six editable fields: medicine, strength, dose, route, frequency and quantity. The three supported references cover Reactine Regular Strength (cetirizine 5 mg), Claritin Allergy 24 Hour (loratadine 10 mg) and Abreva (docosanol 10%). Findings cover missing fields, matches against reported active-ingredient allergies and current medicines, and a narrowly defined adult Claritin tablet-count check. The workspace identifies unsupported checks and shows references for each finding. [Product and pathway sources](../data/capstone/references.json)
@@ -23,7 +33,7 @@ flowchart TD
   Decision --> Queue[Reopen from pharmacist dashboard]
 ```
 
-SQLite stores the local demo and PostgreSQL supports the hosted workspace. Each worksheet retains its original and revised inputs, rule and reference versions, check timestamps and reviewer decisions. The worksheet links back to the submitted assessment when created from an intake. The server checks the current version and the actual inputs before accepting a decision. Patient intake and staff worksheets have separate histories. Worksheet review uses deterministic rules. The earlier Jev intake does not retain a model-response transcript or per-turn prompt version.
+SQLite stores the local demo and PostgreSQL supports the hosted workspace. Each worksheet retains its original and revised inputs, rule and reference versions, check timestamps and reviewer decisions. The worksheet links back to the submitted assessment when created from an intake. The server checks the current version and the actual inputs before accepting a decision. Worksheet review uses deterministic rules. Since November 29, the intake records verified accepted steps with the screening and reference versions, and the model and prompt metadata for applicable Jev calls. Older intake records display that their processing history was unavailable.
 
 ## Frozen evaluation
 

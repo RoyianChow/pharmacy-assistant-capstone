@@ -4,6 +4,8 @@
 
 ## Set up each session
 
+For the original usability target, the observer can start a local copy of the Git tag `capstone-evaluation-freeze` and give each volunteer a fresh browser window on `/assessment`. For a separate study of the current hosted release, record its Git commit before the first session and verify that the same commit serves all three sessions. The production address can change releases between sessions. Give participants only the case card and the two prompts below. [Public assessment](https://pharmacy-assistant-capstone.vercel.app/assessment)
+
 Use three different volunteers and the same build, case card and two tasks. Let each person opt in or stop at any time. Start on the public assessment introduction in a fresh browser session. Prepare access and resolve any network or registration problems before the task clock starts. Record the tested commit, device type, browser and whether the app showed Jev or guided mode. Allow the volunteer to use their normal keyboard, pointer or assistive technology.
 
 Use IDs V01–V03. Record task observations only. A successful self-correction counts as independent completion. The observer may repeat the task or read the case card verbatim. If the observer points out a control, chooses an answer, explains a navigation step or takes over, mark that task **assisted**. Use **independent**, **assisted**, **stopped** or **blocked by service** for each task. If a service interruption occurs, log it and arrange a repeat on the same build or record the target as inconclusive. Keep allowed setup assistance, task hints and service failures distinguishable in the notes.

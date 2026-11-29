@@ -6,6 +6,8 @@ These are proposed working dates for one developer. December 4 is a demo target;
 
 ## Delivery status on November 27
 
+**November 29 follow-up.** Assessment decisions can now start a linked prescription draft. Intake history and staff deletion were also exercised. A separate locked 20-order prescription benchmark measured 90% recall and 78.3% precision for the November 27 corrected release. The [updated report](capstone-report.md) links the measurements and documents the subsequent parser change.
+
 The editable prescription workspace, both staff pathways and versioned pharmacist decisions are implemented. The code, rules, references, scoring script and 60/40 corpus were frozen together. The [evaluation report](capstone-report.md) records the reserved results and browser rehearsals. The remaining study needs observations from three volunteers using the [same two tasks](evaluation/volunteer-usability.md). The [demo walkthrough](capstone-demo.md) is ready for the proposed December 4 presentation.
 
 ## November 8 baseline

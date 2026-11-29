@@ -1,8 +1,8 @@
 # Pharmacy Assistant architecture
 
-## Implemented review records · November 27, 2026
+## Implemented review records · November 29, 2026
 
-A patient submission holds a snapshot of the original answers, summary and contact details. An assessment worksheet can reference that submission. A typed prescription starts a standalone worksheet. A worksheet stores its revisions as one versioned document in `capstone_worksheets`. Each revision holds the inputs, check and optional decision. The server compares the version during save and recomputes findings when staff change the inputs. The dashboard can reopen both kinds of worksheets. See the [workflow diagram and evaluation](capstone-report.md).
+A patient submission holds the original answers, summary, contact details and processing history. An assessment worksheet can reference the submission. A typed prescription can start as a standalone worksheet or as a draft linked to a specific assessment revision. Creating that draft and recording the parent decision is one database transaction. Each revision retains its inputs, check and optional decision in `capstone_worksheets`. The server checks the current worksheet version on save and requires a fresh check after an input or rule change. [Workflow diagram and evaluation](capstone-report.md)
 
 ```mermaid
 erDiagram
@@ -11,6 +11,7 @@ erDiagram
     WORKSHEET ||--|{ REVISION : contains
     REVISION ||--o| RULE_CHECK : receives
     RULE_CHECK ||--o| REVIEWER_DECISION : precedes
+    REVIEWER_DECISION o|--o| WORKSHEET : creates_prescription_draft
 ```
 
 The diagram shows logical records. SQLite and PostgreSQL use separate tables for intake snapshots, dashboard status events and worksheet documents. Individual revisions, checks and decisions are nested in a worksheet. The sections below preserve the original design and October implementation baseline.

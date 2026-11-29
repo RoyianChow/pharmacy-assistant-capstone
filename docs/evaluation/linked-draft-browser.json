@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-11-29T19:46:48.922Z",
+  "baseCommit": "09b1374bd00ec02ee0d7c85b1d1805775c7ff1d7",
+  "versionMethod": "Post-freeze working tree. SHA-256 hashes use LF-normalized source text.",
+  "sourceSha256": {
+    "app/api/pharmacy/worksheets/route.ts": "b3aeecacf64804fb2fdb2b820fb6436fbc1d73aefd7e04eba6f9d2cdf8621a6c",
+    "app/components/capstone-review.tsx": "6f2ab5df29e533b65129ea6614a89550d128c38ba4f48d44c3ab88eaede9899b",
+    "app/prescriptions/typed-prescription.tsx": "cccff9b0688c92637cf9a6489ede1cb3594967b31d4d3578beb0d74c2b934ef8",
+    "lib/capstone/draft.ts": "04aa379b7f9cc9545487981fd28b52113a2d8a0ed1ef964c01ed277e049af919",
+    "lib/capstone/pathways.ts": "d17b79e9309734607bb94cbf804c2054011d97ca404ac43517a095fc7204224d",
+    "lib/capstone/review-types.ts": "771fc4e848cbb4c31eb9eba8a33073b4a1ac17c53c65a2c7de815148dcd55214",
+    "lib/capstone/review.ts": "7398b99c47b62c1e00758c95b1decd38f4ea4821f8b5b65a959ddc3a7be1a5fb",
+    "lib/capstone/rx.ts": "e8a7bc62398442a922d663f3ebc7d68a62fb5cfc19184ce1e93af3419e5d3fee",
+    "lib/pharmacy/store.ts": "04f2fe5cab5d3971ca59974c9b3bee54f616ac31d5bdfd60af478186e5824d90",
+    "lib/pharmacy/postgres-store.ts": "3ac9e2b780d6a113bf02001aac1fd31ae05825c5881b2a01719de356aaa44fde",
+    "scripts/verify-linked-draft-browser.mjs": "fdc1a2f11c9db537412b393d198b98cb0d78e480dc0a1250a3dfbbf4ac75ce07"
+  },
+  "browser": "158.0.8127.37",
+  "storage": "local SQLite",
+  "pathwayRule": "assessment-2026-11-27.1",
+  "prescriptionRule": "typed-rx-2026-11-29.4",
+  "sourceRevision": 1,
+  "draftRevision": 2,
+  "emptyDirectionsOnCreation": true,
+  "incompleteCompletionBlocked": true,
+  "reloadedReviewedDraft": true,
+  "blockedParentDeletion": 409,
+  "noPrescriptionCreatedNoDraft": true,
+  "ownWorksheetsRemoved": 3
+}

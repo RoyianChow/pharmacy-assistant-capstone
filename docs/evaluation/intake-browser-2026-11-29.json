@@ -1,0 +1,57 @@
+{
+  "at": "2026-11-29T19:46:55.736Z",
+  "commit": "09b1374bd00ec02ee0d7c85b1d1805775c7ff1d7",
+  "sourceChangesAtRun": false,
+  "browser": "158.0.8127.37",
+  "patient": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "questionsAnswered": 14,
+    "engineMode": "demo",
+    "outcome": "pharmacist",
+    "reachedSource": "https://ocpinfo.com/pharmacy-professionals/expanded-scope-of-practice/minor-ailments/",
+    "horizontalOverflow": false,
+    "consentAndStartKeyboard": true,
+    "clarifiedAndCorrectedAnswer": true,
+    "handoff": {
+      "submitted": true,
+      "patientFieldsMatched": true,
+      "originalAnswersMatched": 14,
+      "verifiedIntakeSteps": 15,
+      "screeningVersion": "intake-2026-11-29.1",
+      "referenceVersion": "intake-sources-2026-11-29.1",
+      "sourceIntakeLinked": true,
+      "savedDecisionReloaded": true,
+      "warningEditRequiredFreshCheck": true,
+      "revisions": 2
+    }
+  },
+  "staff": {
+    "method": "One headless Chromium session against the local Next.js demo. Each sequential run starts with navigation to an empty staff worksheet and ends when its server-checked result appears. Includes UI entry, submission, local storage and rendering. Excludes human think time, source navigation and worksheet deletion. These timings measure automation, not participant usability.",
+    "count": 2,
+    "within20Seconds": 2,
+    "medianMs": 1062.5,
+    "maxMs": 1568,
+    "deletedNewWorksheets": 2,
+    "timings": [
+      {
+        "run": 1,
+        "condition": "rhinitis",
+        "expectedStatus": "options",
+        "durationMs": 1568,
+        "viewport": "390x844",
+        "keyboardEntryAndSubmit": true,
+        "reachedSource": "https://ocpinfo.com/pharmacy-professionals/expanded-scope-of-practice/minor-ailments/"
+      },
+      {
+        "run": 2,
+        "condition": "cold_sores",
+        "expectedStatus": "incomplete",
+        "durationMs": 557,
+        "viewport": "1280x900"
+      }
+    ]
+  }
+}

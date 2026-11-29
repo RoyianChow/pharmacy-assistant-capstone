@@ -113,4 +113,4 @@ See [docs/architecture.md](docs/architecture.md) for the planned workflow and [d
 
 ## Development plan
 
-The [capstone evaluation report](docs/capstone-report.md) records the frozen version, scores on 40 reserved fictional cases, browser checks and outstanding volunteer study. The [six-minute demo](docs/capstone-demo.md) walks through patient handoff, an editable typed prescription and a saved pharmacist decision. The [original milestone plan](docs/project-plan.md) contains the proposal targets.
+The [capstone evaluation report](docs/capstone-report.md) includes the original 40 reserved cases, a [second benchmark of 20 fresh prescriptions](data/followup/README.md), browser checks and the outstanding volunteer study. The [six-minute demo](docs/capstone-demo.md) walks through patient handoff, a linked prescription draft and a saved pharmacist decision. The [project plan](docs/project-plan.md) contains the proposal targets.

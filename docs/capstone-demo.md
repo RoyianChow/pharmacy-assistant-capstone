@@ -11,3 +11,7 @@ Allow about six minutes. Use fictional records. For a local presentation, start 
 | 5:15–6:00 | Reopen the prescription from **Pharmacist worksheets** in the dashboard. Expand the reviewed revision and show the decision, rationale and follow-up. Open the [evaluation report](capstone-report.md). | Persistence is visible after navigation. Explain which outcomes were measured on reserved fictional cases and which require human observation. |
 
 The browser image classifier and local PaddleOCR example are optional after the core demonstration. A presentation can use the full typed workflow without either service.
+
+### Demonstrate a draft from the assessment
+
+Use this branch in place of the standalone typed example. After checking the eligible pollen assessment, choose **create simulated prescription draft**. Enter the reviewer's rationale and follow-up, then save the decision. The prescription workspace opens with the ingredient and a link to the source revision. Point out the five empty fields. Run a check to show what needs clarification. For a complete fictional rehearsal, use the sample inputs in the [linked draft browser exercise](../scripts/verify-linked-draft-browser.mjs). Check the completed draft and reopen it from the dashboard to show its saved review. On a second fictional case, **no prescription** records a decision without creating a draft.
